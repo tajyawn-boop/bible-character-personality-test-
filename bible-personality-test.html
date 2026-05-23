@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sixteen · 열여섯 — A Bible Character Personality Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a2118; --ink-soft:#5a4d3a;
+  --parch:#f4ead4; --parch-deep:#e8d9b8; --parch-dark:#dcc89e;
+  --gold:#a8842c; --gold-bright:#c9a14a; --gold-light:#d4b563;
+  --crimson:#7a2e2e; --crimson-deep:#5c2020;
+  --shadow:rgba(42,33,24,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'EB Garamond',serif; color:var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(168,132,44,0.10), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(122,46,46,0.08), transparent 55%),
+    linear-gradient(160deg,#f4ead4 0%,#ecdcbb 50%,#e4d2ab 100%);
+  background-attachment:fixed; min-height:100vh; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* Korean mode swaps the body/heading fonts */
+body.ko{font-family:'Noto Serif KR',serif;}
+body.ko .hero-title,body.ko .mast-title,body.ko .section-head,
+body.ko .result-name,body.ko .life-name,body.ko .q-text,
+body.ko .tile .t-name,body.ko .compat-text h4,body.ko .axis-explain h3,
+body.ko .pole .pole-name,body.ko .hero-sub,body.ko .section-sub{
+  font-family:'Noto Serif KR',serif;font-style:normal;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:0 24px 80px;}
+
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:0 auto;}
+.ornament .line{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold));}
+.ornament .line.r{background:linear-gradient(90deg,var(--gold),transparent);}
+.ornament .diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+
+/* ---- language toggle ---- */
+.lang-bar{display:flex;justify-content:flex-end;padding-top:16px;}
+.lang-toggle{
+  display:inline-flex;border:1px solid var(--parch-dark);border-radius:20px;
+  overflow:hidden;background:rgba(255,255,255,.4);
+}
+.lang-toggle button{
+  font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.1em;
+  padding:7px 16px;border:none;background:none;cursor:pointer;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.lang-toggle button.active{background:var(--crimson);color:var(--parch);}
+
+/* ---- masthead + nav ---- */
+.masthead{text-align:center;padding:20px 0 14px;}
+.mast-mark{font-family:'Cinzel',serif;letter-spacing:.32em;font-size:.64rem;
+  text-transform:uppercase;color:var(--crimson);}
+body.ko .mast-mark{font-family:'Noto Serif KR',serif;letter-spacing:.22em;font-weight:600;}
+.mast-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic;
+  font-size:clamp(2rem,5vw,2.7rem);color:var(--ink);line-height:1;margin-top:4px;}
+.mast-title span{color:var(--gold);font-style:normal;}
+
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;
+  margin:22px auto 4px;border-top:1px solid var(--parch-dark);
+  border-bottom:1px solid var(--parch-dark);padding:6px 0;}
+.tab{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-soft);background:none;border:none;
+  padding:11px 18px;cursor:pointer;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;}
+body.ko .tab{font-family:'Noto Serif KR',serif;font-weight:600;letter-spacing:.04em;text-transform:none;font-size:.84rem;}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--crimson);border-bottom-color:var(--gold);}
+
+.panel{display:none;animation:fade .6s ease both;padding-top:36px;}
+.panel.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.screen{display:none;}
+.screen.active{display:block;animation:fade .6s ease both;}
+
+.section-intro{text-align:center;max-width:580px;margin:0 auto 38px;}
+.section-kicker{font-family:'Cinzel',serif;letter-spacing:.24em;font-size:.66rem;
+  text-transform:uppercase;color:var(--crimson);margin-bottom:14px;}
+body.ko .section-kicker{font-family:'Noto Serif KR',serif;font-weight:600;letter-spacing:.12em;}
+.section-head{font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:clamp(2.1rem,5.5vw,3rem);line-height:1.12;color:var(--ink);}
+.section-head em{font-style:italic;color:var(--gold);}
+.section-sub{font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.12rem;color:var(--ink-soft);margin-top:12px;}
+
+.btn{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;font-size:.8rem;
+  background:linear-gradient(170deg,var(--crimson),var(--crimson-deep));
+  color:var(--parch);border:none;padding:16px 40px;cursor:pointer;border-radius:2px;
+  box-shadow:0 8px 22px var(--shadow), inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .25s,box-shadow .25s;position:relative;}
+body.ko .btn{font-family:'Noto Serif KR',serif;font-weight:600;letter-spacing:.04em;text-transform:none;}
+.btn::after{content:"";position:absolute;inset:4px;border:1px solid rgba(244,234,212,.28);
+  border-radius:1px;pointer-events:none;}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow);}
+.btn:active{transform:translateY(0);}
+.btn.gold{background:linear-gradient(170deg,var(--gold-light),var(--gold));color:var(--ink);}
+.btn.ghost{background:transparent;color:var(--ink-soft);box-shadow:none;border:1px solid var(--parch-dark);}
+.btn.ghost::after{display:none;}
+.btn.ghost:hover{box-shadow:none;color:var(--ink);border-color:var(--gold);}
+
+.hero{text-align:center;padding:14px 0 8px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:clamp(2.6rem,7.5vw,4.2rem);line-height:1.08;color:var(--ink);}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.05rem,3vw,1.3rem);color:var(--ink-soft);margin:14px auto 0;max-width:500px;}
+.verse{font-style:italic;color:var(--ink-soft);font-size:1.02rem;
+  max-width:460px;margin:28px auto 8px;text-align:center;}
+.verse cite{display:block;font-style:normal;font-family:'Cinzel',serif;
+  font-size:.66rem;letter-spacing:.2em;color:var(--gold);margin-top:10px;text-transform:uppercase;}
+body.ko .verse cite{font-family:'Noto Serif KR',serif;letter-spacing:.06em;font-weight:600;}
+.cta-row{text-align:center;margin-top:30px;}
+.meta-note{text-align:center;color:var(--ink-soft);font-size:.92rem;margin-top:18px;font-style:italic;}
+
+.progress-head{margin-bottom:28px;max-width:680px;margin-left:auto;margin-right:auto;}
+.progress-label{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+body.ko .progress-label{font-family:'Noto Serif KR',serif;letter-spacing:.04em;font-weight:600;}
+.progress-track{height:3px;background:var(--parch-dark);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  width:0;transition:width .5s cubic-bezier(.4,0,.2,1);}
+
+.card{background:linear-gradient(165deg,#fbf4e2,#f1e3c4);
+  border:1px solid var(--parch-dark);border-radius:4px;padding:46px 40px;
+  box-shadow:0 18px 44px var(--shadow), inset 0 1px 0 rgba(255,255,255,.5);
+  position:relative;max-width:680px;margin:0 auto;}
+.card::before,.card::after,.result-card::before,.result-card::after,
+.life-detail::before,.life-detail::after{
+  content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold);opacity:.55;}
+.card::before,.result-card::before,.life-detail::before{top:12px;left:12px;border-right:0;border-bottom:0;}
+.card::after,.result-card::after,.life-detail::after{bottom:12px;right:12px;border-left:0;border-top:0;}
+.q-num{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.22em;
+  color:var(--crimson);text-transform:uppercase;text-align:center;margin-bottom:18px;}
+body.ko .q-num{font-family:'Noto Serif KR',serif;letter-spacing:.04em;font-weight:600;}
+.q-text{font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(1.4rem,3.8vw,1.9rem);line-height:1.34;
+  text-align:center;color:var(--ink);margin-bottom:30px;}
+
+/* ---- statement pair above the scale ---- */
+.poles-row{display:flex;justify-content:space-between;gap:18px;margin-bottom:16px;}
+.pole-stmt{flex:1;text-align:center;font-family:'EB Garamond',serif;
+  font-size:1rem;line-height:1.45;color:var(--ink);
+  background:rgba(255,255,255,.42);border:1px solid var(--parch-dark);
+  border-radius:3px;padding:14px 14px;}
+body.ko .pole-stmt{font-family:'Noto Serif KR',serif;font-size:.96rem;}
+.pole-stmt.left{border-left:3px solid var(--crimson);}
+.pole-stmt.right{border-right:3px solid var(--gold);}
+.pole-tag{display:block;font-family:'Cinzel',serif;font-size:.58rem;
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;}
+body.ko .pole-tag{font-family:'Noto Serif KR',serif;letter-spacing:.04em;font-weight:600;font-size:.7rem;}
+.pole-stmt.left .pole-tag{color:var(--crimson);}
+.pole-stmt.right .pole-tag{color:var(--gold);}
+
+/* ---- the 5-point scale ---- */
+.scale{display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:6px 4px 2px;}
+.scale-dot{cursor:pointer;border-radius:50%;background:rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .15s,border-color .2s,background .2s;}
+.scale-dot:hover{transform:scale(1.12);}
+.scale-dot.d0,.scale-dot.d4{width:46px;height:46px;border:2px solid var(--gold);}
+.scale-dot.d1,.scale-dot.d3{width:38px;height:38px;border:2px solid var(--parch-dark);}
+.scale-dot.d2{width:30px;height:30px;border:2px solid var(--parch-dark);}
+.scale-dot.lean-l{border-color:var(--crimson);}
+.scale-dot.lean-r{border-color:var(--gold);}
+.scale-dot .core{width:0;height:0;border-radius:50%;transition:width .15s,height .15s;}
+.scale-dot.sel{background:#fff;}
+.scale-dot.sel.lean-l{background:var(--crimson);border-color:var(--crimson);}
+.scale-dot.sel.lean-r{background:var(--gold);border-color:var(--gold);}
+.scale-dot.sel.neutral{background:var(--ink-soft);border-color:var(--ink-soft);}
+.scale-arrow{font-size:.9rem;color:var(--parch-dark);user-select:none;}
+.scale-caption{display:flex;justify-content:space-between;
+  margin-top:12px;font-family:'Cinzel',serif;font-size:.58rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);}
+body.ko .scale-caption{font-family:'Noto Serif KR',serif;letter-spacing:.02em;font-size:.74rem;}
+.scale-hint{text-align:center;font-style:italic;color:var(--ink-soft);
+  font-size:.9rem;margin-top:18px;}
+.nav-row{display:flex;justify-content:center;gap:12px;margin-top:24px;}
+
+.result-head{text-align:center;}
+.result-kicker{font-family:'Cinzel',serif;letter-spacing:.24em;font-size:.66rem;
+  text-transform:uppercase;color:var(--crimson);margin-bottom:16px;}
+body.ko .result-kicker,body.ko .life-code,body.ko .result-code,
+body.ko .t-code,body.ko .role-head,body.ko .sec-title,body.ko .result-epithet,
+body.ko .life-epithet,body.ko .t-epithet,body.ko .pair-label,body.ko .pole-letter{
+  font-family:'Noto Serif KR',serif;}
+.result-portrait{width:200px;height:233px;margin:0 auto 6px;}
+.result-code{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.3em;
+  font-size:.95rem;color:var(--gold);margin-top:14px;}
+.result-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic;
+  font-size:clamp(2.4rem,7vw,3.5rem);color:var(--ink);line-height:1.05;}
+.result-epithet{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--crimson);margin-top:8px;}
+.result-card,.life-detail{background:linear-gradient(165deg,#fbf4e2,#f1e3c4);
+  border:1px solid var(--parch-dark);border-radius:4px;
+  box-shadow:0 18px 44px var(--shadow), inset 0 1px 0 rgba(255,255,255,.5);position:relative;}
+.result-card{padding:40px 38px;margin:28px auto 0;max-width:680px;}
+.result-blurb{font-size:1.1rem;line-height:1.74;color:var(--ink);}
+.sec-title{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin:24px 0 10px;
+  display:flex;align-items:center;gap:10px;}
+body.ko .sec-title{letter-spacing:.04em;font-weight:600;}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--parch-dark);}
+.trait-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.trait-list li{padding-left:22px;position:relative;color:var(--ink-soft);}
+.trait-list li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.8rem;top:2px;}
+.scripture{font-style:italic;color:var(--ink-soft);border-left:2px solid var(--gold);padding:6px 0 6px 18px;}
+.scripture cite{display:block;font-style:normal;font-family:'Cinzel',serif;
+  font-size:.62rem;letter-spacing:.14em;color:var(--gold);margin-top:6px;text-transform:uppercase;}
+body.ko .scripture cite{font-family:'Noto Serif KR',serif;letter-spacing:.04em;font-weight:600;}
+.axes{display:flex;flex-direction:column;gap:14px;}
+.axis-row{display:flex;justify-content:space-between;font-family:'Cinzel',serif;
+  font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px;}
+body.ko .axis-row{font-family:'Noto Serif KR',serif;letter-spacing:.02em;font-weight:600;font-size:.78rem;}
+.axis-row .on{color:var(--crimson);}
+.axis-track{height:8px;background:var(--parch-dark);border-radius:5px;overflow:hidden;}
+.axis-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:5px;}
+.kin{font-size:1rem;color:var(--ink-soft);}
+.kin b{color:var(--ink);font-weight:600;}
+.result-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+.disclaimer{text-align:center;font-style:italic;color:var(--ink-soft);
+  font-size:.86rem;margin-top:26px;max-width:560px;margin-left:auto;margin-right:auto;}
+
+.role-block{margin-bottom:40px;}
+.role-head{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--crimson);text-align:center;margin-bottom:4px;}
+body.ko .role-head{letter-spacing:.04em;font-weight:600;}
+.role-desc{text-align:center;font-style:italic;color:var(--ink-soft);
+  margin-bottom:20px;font-size:.98rem;}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.tile{background:linear-gradient(165deg,#fbf4e2,#f1e3c4);
+  border:1px solid var(--parch-dark);border-radius:4px;padding:16px 12px 18px;
+  text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;
+  box-shadow:0 6px 16px var(--shadow);}
+.tile:hover{transform:translateY(-5px);box-shadow:0 14px 28px var(--shadow);border-color:var(--gold);}
+.tile .portrait{width:100%;max-width:130px;height:auto;margin:0 auto 8px;display:block;}
+.tile .t-code{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.16em;color:var(--gold);}
+.tile .t-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic;
+  font-size:1.3rem;color:var(--ink);line-height:1.12;margin-top:2px;}
+.tile .t-epithet{font-size:.78rem;color:var(--ink-soft);margin-top:3px;font-style:italic;}
+
+.life-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:30px;}
+.life-chip{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.06em;
+  background:rgba(255,255,255,.4);border:1px solid var(--parch-dark);
+  padding:7px 12px;border-radius:20px;cursor:pointer;color:var(--ink-soft);transition:all .2s;}
+body.ko .life-chip{font-family:'Noto Serif KR',serif;font-size:.8rem;}
+.life-chip:hover{border-color:var(--gold);color:var(--ink);}
+.life-chip.active{background:var(--crimson);color:var(--parch);border-color:var(--crimson);}
+.life-detail{padding:38px 36px;}
+.life-top{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}
+.life-portrait{width:165px;height:193px;flex-shrink:0;}
+.life-heading{flex:1;min-width:200px;}
+.life-code{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.22em;color:var(--gold);}
+.life-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic;
+  font-size:clamp(2.1rem,5vw,2.9rem);color:var(--ink);line-height:1.06;}
+.life-epithet{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--crimson);margin-top:6px;}
+.life-ref{font-style:italic;color:var(--ink-soft);margin-top:8px;font-size:.95rem;}
+.life-body p{margin-top:14px;font-size:1.05rem;line-height:1.76;}
+.life-body .lead::first-letter{font-family:'Cormorant Garamond',serif;font-size:3.4rem;
+  line-height:.8;float:left;color:var(--gold);margin:6px 10px 0 0;font-weight:700;}
+body.ko .life-body .lead::first-letter{font-family:'Noto Serif KR',serif;font-size:2.6rem;margin:8px 8px 0 0;}
+
+.compat-card{background:linear-gradient(165deg,#fbf4e2,#f1e3c4);
+  border:1px solid var(--parch-dark);border-radius:4px;padding:22px 24px;
+  margin-bottom:14px;box-shadow:0 6px 16px var(--shadow);
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.compat-icon{width:54px;height:54px;flex-shrink:0;}
+.compat-text{flex:1;min-width:220px;}
+.compat-text h4{font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:1.4rem;color:var(--ink);font-style:italic;}
+.compat-text p{color:var(--ink-soft);font-size:1rem;margin-top:3px;}
+.pair-table{width:100%;border-collapse:collapse;margin-top:8px;
+  background:linear-gradient(165deg,#fbf4e2,#f1e3c4);
+  border:1px solid var(--parch-dark);box-shadow:0 6px 16px var(--shadow);}
+.pair-table th{font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--parch);background:var(--crimson);
+  padding:12px 14px;text-align:left;}
+body.ko .pair-table th{font-family:'Noto Serif KR',serif;letter-spacing:.02em;font-weight:600;}
+.pair-table td{padding:12px 14px;border-top:1px solid var(--parch-dark);font-size:1rem;}
+.pair-table td:first-child{font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-style:italic;font-size:1.15rem;color:var(--ink);}
+body.ko .pair-table td:first-child{font-family:'Noto Serif KR',serif;font-style:normal;}
+.pair-table tr:hover td{background:rgba(255,255,255,.4);}
+.pair-table .kin-c{color:var(--crimson);font-weight:600;}
+
+.axis-explain{background:linear-gradient(165deg,#fbf4e2,#f1e3c4);
+  border:1px solid var(--parch-dark);border-radius:4px;padding:30px 32px;
+  margin-bottom:18px;box-shadow:0 8px 20px var(--shadow);position:relative;}
+.axis-explain h3{font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:1.7rem;color:var(--ink);margin-bottom:4px;}
+.axis-explain .pair-label{font-family:'Cinzel',serif;font-size:.68rem;
+  letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+.axis-poles{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;}
+.pole{flex:1;min-width:220px;background:rgba(255,255,255,.45);
+  border:1px solid var(--parch-dark);border-radius:3px;padding:16px 18px;}
+.pole .pole-letter{font-family:'Cinzel',serif;font-weight:700;font-size:1.6rem;color:var(--crimson);}
+.pole .pole-name{font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-weight:600;font-size:1.2rem;color:var(--ink);margin-bottom:6px;}
+.pole p{color:var(--ink-soft);font-size:.98rem;}
+.pole .pole-eg{margin-top:8px;font-style:italic;color:var(--gold);font-size:.9rem;}
+
+.footer{text-align:center;margin-top:48px;color:var(--ink-soft);font-size:.8rem;}
+.footer .ornament{margin-bottom:14px;}
+
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){
+  .card,.result-card,.life-detail{padding:30px 18px;}
+  .wrap{padding:0 14px 60px;}
+  nav{gap:0;}
+  .tab{padding:10px 10px;font-size:.6rem;}
+  body.ko .tab{font-size:.74rem;padding:10px 8px;}
+  .poles-row{gap:10px;}
+  .pole-stmt{padding:11px 9px;font-size:.9rem;}
+  body.ko .pole-stmt{font-size:.86rem;}
+  .scale{gap:7px;}
+  .scale-dot.d0,.scale-dot.d4{width:40px;height:40px;}
+  .scale-dot.d1,.scale-dot.d3{width:33px;height:33px;}
+  .scale-dot.d2{width:27px;height:27px;}
+  .scale-arrow{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lang-bar">
+    <div class="lang-toggle">
+      <button id="langEn" class="active" onclick="setLang('en')">English</button>
+      <button id="langKo" onclick="setLang('ko')">한국어</button>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="mast-mark" id="mastMark"></div>
+    <div class="mast-title" id="mastTitle"></div>
+  </header>
+  <nav id="mainNav"></nav>
+
+  <!-- TAB: TEST -->
+  <div class="panel active" id="tab-test">
+    <section class="screen active" id="intro">
+      <div class="hero">
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+      </div>
+      <div class="ornament" style="margin:30px auto;">
+        <span class="line"></span><span class="diamond"></span><span class="line r"></span>
+      </div>
+      <p class="verse" id="heroVerse"></p>
+      <div class="cta-row">
+        <button class="btn" id="beginBtn" onclick="startTest()"></button>
+        <p class="meta-note" id="metaNote"></p>
+      </div>
+    </section>
+    <section class="screen" id="quiz">
+      <div class="progress-head">
+        <div class="progress-label">
+          <span id="progLabel"></span><span id="progPct">8%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+      <div class="card">
+        <div class="q-num" id="qNum"></div>
+        <h2 class="q-text" id="qText"></h2>
+        <div class="poles-row">
+          <div class="pole-stmt left">
+            <span class="pole-tag" id="poleTagL"></span>
+            <span id="poleTextL"></span>
+          </div>
+          <div class="pole-stmt right">
+            <span class="pole-tag" id="poleTagR"></span>
+            <span id="poleTextR"></span>
+          </div>
+        </div>
+        <div class="scale" id="qScale"></div>
+        <div class="scale-caption">
+          <span id="capL"></span><span id="capR"></span>
+        </div>
+        <p class="scale-hint" id="scaleHint"></p>
+      </div>
+      <div class="nav-row">
+        <button class="btn ghost" id="backBtn" onclick="goBack()"></button>
+        <button class="btn ghost" id="nextBtn" onclick="goNext()"></button>
+      </div>
+    </section>
+    <section class="screen" id="result">
+      <div class="result-head">
+        <div class="result-kicker" id="rKicker"></div>
+        <div class="result-portrait" id="rPortrait"></div>
+        <div class="result-code" id="rCode"></div>
+        <h1 class="result-name" id="rName"></h1>
+        <div class="result-epithet" id="rEpithet"></div>
+      </div>
+      <div class="result-card">
+        <p class="result-blurb" id="rBlurb"></p>
+        <div class="sec-title" id="rsScripture"></div>
+        <div class="scripture" id="rScripture"></div>
+        <div class="sec-title" id="rsStrengths"></div>
+        <ul class="trait-list" id="rStrengths"></ul>
+        <div class="sec-title" id="rsGrowth"></div>
+        <ul class="trait-list" id="rGrowth"></ul>
+        <div class="sec-title" id="rsAxes"></div>
+        <div class="axes" id="rAxes"></div>
+        <div class="sec-title" id="rsKin"></div>
+        <p class="kin" id="rKin"></p>
+      </div>
+      <div class="result-actions">
+        <button class="btn gold" id="againBtn" onclick="restart()"></button>
+        <button class="btn ghost" id="storyBtn" onclick="readMore()"></button>
+        <button class="btn ghost" id="copyBtn" onclick="shareResult(event)"></button>
+      </div>
+      <p class="disclaimer" id="rDisclaimer"></p>
+    </section>
+  </div>
+
+  <!-- TAB: GALLERY -->
+  <div class="panel" id="tab-gallery">
+    <div class="section-intro">
+      <div class="section-kicker" id="galKicker"></div>
+      <h2 class="section-head" id="galHead"></h2>
+      <p class="section-sub" id="galSub"></p>
+    </div>
+    <div id="galleryRoles"></div>
+  </div>
+
+  <!-- TAB: LIVES -->
+  <div class="panel" id="tab-lives">
+    <div class="section-intro">
+      <div class="section-kicker" id="livKicker"></div>
+      <h2 class="section-head" id="livHead"></h2>
+      <p class="section-sub" id="livSub"></p>
+    </div>
+    <div class="life-nav" id="lifeNav"></div>
+    <div class="life-detail" id="lifeDetail"></div>
+  </div>
+
+  <!-- TAB: COMPAT -->
+  <div class="panel" id="tab-compat">
+    <div class="section-intro">
+      <div class="section-kicker" id="comKicker"></div>
+      <h2 class="section-head" id="comHead"></h2>
+      <p class="section-sub" id="comSub"></p>
+    </div>
+    <div id="compatPrinciples"></div>
+    <div class="sec-title" id="comTableTitle" style="max-width:none;margin-top:32px;"></div>
+    <div style="overflow-x:auto;">
+      <table class="pair-table">
+        <thead><tr id="pairHead"></tr></thead>
+        <tbody id="pairBody"></tbody>
+      </table>
+    </div>
+    <p class="disclaimer" id="comDisclaimer"></p>
+  </div>
+
+  <!-- TAB: PATHS -->
+  <div class="panel" id="tab-paths">
+    <div class="section-intro">
+      <div class="section-kicker" id="patKicker"></div>
+      <h2 class="section-head" id="patHead"></h2>
+      <p class="section-sub" id="patSub"></p>
+    </div>
+    <div id="pathsAxes"></div>
+    <div class="sec-title" id="patRolesTitle" style="max-width:none;margin-top:30px;"></div>
+    <div id="pathsRoles"></div>
+    <p class="disclaimer" id="patDisclaimer"></p>
+  </div>
+
+  <div class="footer">
+    <div class="ornament">
+      <span class="line"></span><span class="diamond"></span><span class="line r"></span>
+    </div>
+    <span id="footerText"></span>
+  </div>
+
+</div>
+<script>
+/* ============================================================
+   THE SIXTEEN · 열여섯 — Bilingual Bible Character Test
+   ============================================================ */
+let LANG = 'en';
+function L(o){ return (o && o[LANG]!==undefined) ? o[LANG] : o; }
+
+/* ---------- UI STRINGS ---------- */
+const UI = {
+  mastMark:{en:"A Bible Character Personality Test", ko:"성경 인물 성향 테스트"},
+  navTest:{en:"The Test", ko:"테스트"},
+  navGallery:{en:"The Sixteen", ko:"열여섯 인물"},
+  navLives:{en:"Lives of Faith", ko:"믿음의 생애"},
+  navCompat:{en:"Kindred &amp; Counterpart", ko:"동역과 보완"},
+  navPaths:{en:"The Four Paths", ko:"네 가지 길"},
+  heroTitle:{en:'Which of the <em>Sixteen</em> are you?', ko:'당신은 <em>열여섯</em> 인물 중 누구입니까?'},
+  heroSub:{en:"Answer twelve questions and discover which figure of Scripture your soul most closely mirrors.",
+           ko:"열두 개의 질문에 답하고, 당신의 영혼이 가장 닮은 성경의 인물을 발견해 보세요."},
+  heroVerse:{en:'“For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.”<cite>Ephesians 2:10</cite>',
+             ko:'“우리는 그가 만드신 바라 그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자니 이 일은 하나님이 전에 예비하사 우리로 그 가운데서 행하게 하려 하심이니라”<cite>에베소서 2:10</cite>'},
+  begin:{en:"Begin the Journey", ko:"여정 시작하기"},
+  metaNote:{en:"12 questions · about 4 minutes", ko:"12문항 · 약 4분 소요"},
+  progLabel:{en:"Question {n} of {t}", ko:"질문 {n} / {t}"},
+  qNum:{en:"The {ord} Question", ko:"{ord} 번째 질문"},
+  back:{en:"← Previous", ko:"← 이전"},
+  next:{en:"Next →", ko:"다음 →"},
+  seeResult:{en:"See Result →", ko:"결과 보기 →"},
+  capStrong:{en:"Strongly", ko:"매우 그렇다"},
+  capLean:{en:"Somewhat", ko:"조금 그렇다"},
+  scaleHint:{en:"Choose the point that fits you best — the larger circles mean a stronger leaning, the centre is neutral.",
+             ko:"자신에게 가장 맞는 지점을 고르세요 — 큰 원일수록 더 강한 성향이고, 가운데는 중립입니다."},
+  poleTagL:{en:"This sounds like me", ko:"이쪽이 나와 가깝다"},
+  poleTagR:{en:"This sounds like me", ko:"이쪽이 나와 가깝다"},
+  rKicker:{en:"Your Scripture Kindred", ko:"당신과 닮은 성경 인물"},
+  sScripture:{en:"In Scripture", ko:"성경 속에서"},
+  sStrengths:{en:"Your Strengths", ko:"당신의 강점"},
+  sGrowth:{en:"Your Growing Edges", ko:"성장할 부분"},
+  sAxes:{en:"Your Four Inclinations", ko:"당신의 네 가지 성향"},
+  sKin:{en:"Kindred &amp; Counterpart", ko:"동역자와 보완자"},
+  again:{en:"Take It Again", ko:"다시 하기"},
+  story:{en:"Read Their Full Story", ko:"전체 이야기 보기"},
+  copy:{en:"Copy My Result", ko:"결과 복사하기"},
+  copied:{en:"Copied ✓", ko:"복사됨 ✓"},
+  rDisclaimer:{en:"This is a reflective devotional exercise — not a doctrinal statement or a scientific assessment. Scripture shows every one of these figures as flawed people redeemed by grace, and so are we.",
+               ko:"이것은 묵상을 위한 도구이며, 교리적 선언이나 과학적 검사가 아닙니다. 성경은 이 모든 인물을 은혜로 구원받은 연약한 사람으로 보여 줍니다. 우리도 그러합니다."},
+  kinSentence:{en:"Your spirit walks alongside <b>{kin}</b>, and finds its sharpening contrast in <b>{counter}</b> — for the body of Christ is one of many members.",
+               ko:"당신의 영혼은 <b>{kin}</b>와 함께 걸으며, <b>{counter}</b> 안에서 당신을 다듬는 대조를 만납니다 — 그리스도의 몸은 많은 지체로 이루어진 하나이기 때문입니다."},
+  shareText:{en:'The Sixteen — my Scripture kindred is {name}, "{epithet}" ({code}). Which figure of Scripture mirrors your soul?',
+             ko:'열여섯 인물 — 나와 닮은 성경 인물은 {name}, "{epithet}" ({code}) 입니다. 당신의 영혼은 어떤 성경 인물을 닮았나요?'},
+  galKicker:{en:"A Gallery of Faith", ko:"믿음의 갤러리"},
+  galHead:{en:'The <em>Sixteen</em> Figures', ko:'<em>열여섯</em> 인물'},
+  galSub:{en:"Sixteen lives, grouped by the four great callings. Touch any panel to read their story.",
+          ko:"네 가지 부르심으로 묶은 열여섯 생애. 인물을 누르면 그 이야기를 볼 수 있습니다."},
+  livKicker:{en:"Lives of Faith", ko:"믿음의 생애"},
+  livHead:{en:'Their <em>Walk</em> with God', ko:'하나님과 <em>동행한</em> 삶'},
+  livSub:{en:"The biblical background of each figure — who they were, what they did, and how they trusted the Lord.",
+          ko:"각 인물의 성경적 배경 — 그들이 누구였고, 무엇을 했으며, 어떻게 주님을 신뢰했는지."},
+  comKicker:{en:"For Households &amp; Ministry Teams", ko:"가정과 사역 팀을 위하여"},
+  comHead:{en:'Kindred &amp; <em>Counterpart</em>', ko:'동역과 <em>보완</em>'},
+  comSub:{en:"No member of the body stands alone. See who sharpens you, and who walks beside you.",
+          ko:"몸의 어느 지체도 홀로 서지 않습니다. 누가 당신을 다듬고, 누가 당신 곁에서 함께 걷는지 보세요."},
+  comTableTitle:{en:"The Sixteen — Kindred &amp; Counterpart", ko:"열여섯 인물 — 동역자와 보완자"},
+  comDisclaimer:{en:"“As iron sharpens iron, so one person sharpens another.” — Proverbs 27:17. Differences in the body of Christ are a gift, not a problem to be solved.",
+                 ko:"“철이 철을 날카롭게 하는 것 같이 사람이 그의 친구의 얼굴을 빛나게 하느니라” — 잠언 27:17. 그리스도의 몸 안의 다름은 해결할 문제가 아니라 선물입니다."},
+  patKicker:{en:"Understanding the Framework", ko:"이 틀을 이해하기"},
+  patHead:{en:'The Four <em>Paths</em>', ko:'네 가지 <em>길</em>'},
+  patSub:{en:"Every type is woven from four inclinations. Here is what each one means.",
+          ko:"모든 유형은 네 가지 성향으로 엮여 있습니다. 각각의 의미는 다음과 같습니다."},
+  patRolesTitle:{en:"The Four Callings", ko:"네 가지 부르심"},
+  patDisclaimer:{en:"These four pairs are a lens for self-understanding, drawn loosely from the Myers-Briggs tradition. They describe tendency, not destiny — and never the limit of what grace can do.",
+                 ko:"이 네 쌍은 마이어스-브릭스 전통에서 느슨하게 가져온, 자기 이해를 위한 렌즈입니다. 이것은 운명이 아니라 성향을 설명하며, 은혜가 하실 수 있는 일의 한계가 결코 아닙니다."},
+  pairHead:{en:["Figure","Type","Kindred Spirit","Sharpening Counterpart"],
+            ko:["인물","유형","동역자","다듬는 보완자"]},
+  whoTitle:{en:"Who They Were", ko:"그들은 누구였나"},
+  faithTitle:{en:"Their Faith in God", ko:"하나님을 향한 그들의 믿음"},
+  legacyTitle:{en:"What They Left Behind", ko:"그들이 남긴 것"},
+  egPrefix:{en:"Such as ", ko:"예: "},
+  footer:{en:"The Sixteen · Made for reflection · Sixteen figures, one grace",
+          ko:"열여섯 인물 · 묵상을 위하여 · 열여섯 인물, 하나의 은혜"}
+};
+const ORDINALS = {
+  en:["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth","Eleventh","Twelfth"],
+  ko:["첫","두","세","네","다섯","여섯","일곱","여덟","아홉","열","열한","열두"]
+};
+
+/* ---------- QUESTIONS ---------- */
+const QUESTIONS = [
+  { q:{en:"After a long day of serving others, your spirit is renewed by…",
+       ko:"다른 이들을 섬긴 긴 하루 끝에, 당신의 영혼은 무엇으로 새로워집니까?"},
+    a:[{t:{en:"Gathering with people — a shared meal, conversation, song.",
+           ko:"사람들과 함께 모이는 것 — 함께 나누는 식사, 대화, 찬양."},d:"E"},
+       {t:{en:"Slipping away to a quiet place to pray and be still.",
+           ko:"조용한 곳으로 물러나 기도하며 잠잠히 있는 것."},d:"I"}]},
+  { q:{en:"When you read Scripture, what draws you in most?",
+       ko:"성경을 읽을 때, 무엇이 당신을 가장 끌어당깁니까?"},
+    a:[{t:{en:"The concrete commands and clear examples I can act on today.",
+           ko:"오늘 바로 실천할 수 있는 구체적인 명령과 분명한 본보기."},d:"S"},
+       {t:{en:"The deeper meanings, prophecies, and hidden patterns.",
+           ko:"더 깊은 의미와 예언, 그리고 숨겨진 패턴."},d:"N"}]},
+  { q:{en:"A friend brings you a difficult problem. You first…",
+       ko:"친구가 어려운 문제를 가지고 옵니다. 당신은 먼저…"},
+    a:[{t:{en:"Weigh what is true and right, even if the answer is hard.",
+           ko:"답이 어렵더라도, 무엇이 참되고 옳은지를 먼저 헤아립니다."},d:"T"},
+       {t:{en:"Sense what they are feeling and tend to their heart.",
+           ko:"그가 어떤 마음인지 느끼고, 그 마음을 먼저 돌봅니다."},d:"F"}]},
+  { q:{en:"You are happiest when your week is…",
+       ko:"당신의 한 주가 어떠할 때 가장 행복합니까?"},
+    a:[{t:{en:"Planned, ordered, with each task in its place.",
+           ko:"계획되어 있고 정돈되어, 모든 일이 제자리에 있을 때."},d:"J"},
+       {t:{en:"Open and unhurried, free to follow where the day leads.",
+           ko:"여유롭고 열려 있어, 그날의 흐름을 자유롭게 따라갈 때."},d:"P"}]},
+  { q:{en:"In a gathering of believers, you are usually the one who…",
+       ko:"성도들의 모임에서, 당신은 보통 어떤 사람입니까?"},
+    a:[{t:{en:"Speaks up, welcomes newcomers, sets the room alight.",
+           ko:"먼저 말을 건네고 새 사람을 환영하며, 분위기를 밝히는 사람."},d:"E"},
+       {t:{en:"Listens closely and speaks fewer, weighed words.",
+           ko:"가만히 귀 기울이고, 적지만 신중한 말을 건네는 사람."},d:"I"}]},
+  { q:{en:"When God calls you to a task, you trust most in…",
+       ko:"하나님이 어떤 일로 부르실 때, 당신이 가장 의지하는 것은?"},
+    a:[{t:{en:"Faithful, steady work — one practical step after another.",
+           ko:"신실하고 꾸준한 수고 — 실제적인 한 걸음, 또 한 걸음."},d:"S"},
+       {t:{en:"A vision of what could be, and faith for the unseen.",
+           ko:"이루어질 일에 대한 비전과, 보이지 않는 것을 향한 믿음."},d:"N"}]},
+  { q:{en:"A community dispute lands at your feet. You are remembered for…",
+       ko:"공동체의 갈등이 당신에게 맡겨집니다. 사람들은 당신을 어떻게 기억합니까?"},
+    a:[{t:{en:"Holding firmly to what is just, without partiality.",
+           ko:"치우침 없이, 정의로운 것을 굳게 붙드는 사람으로."},d:"T"},
+       {t:{en:"Restoring peace and binding up wounded relationships.",
+           ko:"평화를 회복하고 상한 관계를 싸매어 주는 사람으로."},d:"F"}]},
+  { q:{en:"Your approach to a long-promised goal is to…",
+       ko:"오래 기다려 온 목표를 향한 당신의 방식은?"},
+    a:[{t:{en:"Set a clear plan and see it through to completion.",
+           ko:"분명한 계획을 세우고 끝까지 완수하는 것."},d:"J"},
+       {t:{en:"Stay flexible, ready to change course as the Spirit moves.",
+           ko:"성령의 인도하심에 따라 길을 바꿀 수 있도록 유연하게 있는 것."},d:"P"}]},
+  { q:{en:"Others would describe your faith as…",
+       ko:"다른 사람들은 당신의 믿음을 어떻게 묘사할까요?"},
+    a:[{t:{en:"Visible and bold — lived out loud before many.",
+           ko:"드러나고 담대한 믿음 — 많은 사람 앞에서 살아 내는."},d:"E"},
+       {t:{en:"Deep and inward — a quiet, rooted devotion.",
+           ko:"깊고 내면적인 믿음 — 조용하고 뿌리 깊은 헌신."},d:"I"}]},
+  { q:{en:"When making a decision, you put more weight on…",
+       ko:"결정을 내릴 때, 당신은 무엇에 더 무게를 둡니까?"},
+    a:[{t:{en:"Proven experience and what has worked before.",
+           ko:"검증된 경험과, 전에 효과가 있었던 방식."},d:"S"},
+       {t:{en:"Where things are heading and what they could become.",
+           ko:"일이 어디로 향하는지와, 무엇이 될 수 있는지."},d:"N"}]},
+  { q:{en:"When you must correct someone you love, you…",
+       ko:"사랑하는 사람을 바로잡아 주어야 할 때, 당신은…"},
+    a:[{t:{en:"Tell them the truth plainly, trusting it will help.",
+           ko:"도움이 될 것을 믿으며, 진실을 분명하게 말합니다."},d:"T"},
+       {t:{en:"Choose gentle words, mindful of how they will land.",
+           ko:"그 말이 어떻게 가닿을지 헤아리며, 부드러운 말을 고릅니다."},d:"F"}]},
+  { q:{en:"Your daily walk with God is best described as…",
+       ko:"하나님과 동행하는 당신의 매일은 어떻게 표현됩니까?"},
+    a:[{t:{en:"A faithful rhythm — set times, set habits, kept order.",
+           ko:"신실한 리듬 — 정해진 시간, 정해진 습관, 지켜진 질서."},d:"J"},
+       {t:{en:"A spontaneous companionship — prayer whenever, wherever.",
+           ko:"자유로운 동행 — 언제든, 어디서든 드리는 기도."},d:"P"}]}
+];
+/* ============================================================
+   CHARACTER MASCOT ENGINE — 16personalities-style cartoons
+   portrait(name) → full SVG of that Bible character
+   ============================================================ */
+const MASCOT_BG = {
+  steward :{discTop:'#bcd8f0',discBot:'#5a92c8'},
+  voice   :{discTop:'#e6cdf0',discBot:'#a274c4'},
+  keeper  :{discTop:'#c6e6c8',discBot:'#5aa86a'},
+  venturer:{discTop:'#ffe0a0',discBot:'#f0a838'}
+};
+function portrait(name){
+  const C = CHARS[name];
+  if(!C) return '';
+  const bg = C.bg || MASCOT_BG[C.role] || MASCOT_BG.steward;
+  const uid = name.replace(/[^a-z]/gi,'');
+  return `<svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="disc${uid}" cx="0.5" cy="0.42" r="0.62">
+        <stop offset="0" stop-color="${bg.discTop}"/>
+        <stop offset="1" stop-color="${bg.discBot}"/>
+      </radialGradient>
+    </defs>
+    <circle cx="120" cy="132" r="116" fill="url(#disc${uid})"/>
+    <g fill="#ffffff" opacity="0.5">
+      <circle cx="48" cy="70" r="5"/><circle cx="196" cy="58" r="6.5"/>
+      <circle cx="205" cy="150" r="4"/><circle cx="40" cy="170" r="5.5"/>
+    </g>
+    <ellipse cx="120" cy="244" rx="58" ry="13" fill="#000000" opacity="0.13"/>
+    <g transform="translate(120,128)">${C.art}</g>
+  </svg>`;
+}
+/* shared cartoon part helpers ---------------------------------- */
+function leg(x1,y1,x2,y2,col,w){return `<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${w||17}" stroke-linecap="round"/>`;}
+function sandal(x,y,col){return `<path d="M${x} ${y} q10 8 20 2" fill="none" stroke="${col||'#5a3717'}" stroke-width="8" stroke-linecap="round"/>`;}
+function arm(d,col){return `<path d="${d}" fill="none" stroke="${col}" stroke-width="15" stroke-linecap="round"/>`;}
+function hand(x,y,col){return `<circle cx="${x}" cy="${y}" r="9" fill="${col}"/>`;}
+/* eyes: friendly oval pair with highlights */
+function eyesOpen(){return `<ellipse cx="-9" cy="-44" rx="4.2" ry="5" fill="#3a2a1a"/><ellipse cx="10" cy="-44" rx="4.2" ry="5" fill="#3a2a1a"/><circle cx="-7.5" cy="-46" r="1.5" fill="#fff"/><circle cx="11.5" cy="-46" r="1.5" fill="#fff"/>`;}
+function eyesKind(){return `<path d="M-13 -44 q4 4 8 0" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/><path d="M5 -44 q4 4 8 0" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>`;}
+function cheeks(){return `<circle cx="-16" cy="-35" r="5" fill="#e88a8a" opacity="0.5"/><circle cx="16" cy="-35" r="5" fill="#e88a8a" opacity="0.5"/>`;}
+function smile(){return `<path d="M-8 -31 Q0 -24 8 -31" fill="none" stroke="#7a3a2a" stroke-width="2.8" stroke-linecap="round"/>`;}
+function nose(){return `<path d="M0 -42 q2 4 -2 6" fill="none" stroke="#d9a877" stroke-width="2" stroke-linecap="round"/>`;}
+/* ============================================================
+   THE 16 CHARACTER ILLUSTRATIONS
+   ============================================================ */
+const CHARS = {
+
+/* ---- JOSEPH (INTJ) — dreamer in the coat of many colors ---- */
+"Joseph":{role:"steward",bg:{discTop:'#cbe0f4',discBot:'#5a8fc6'},art:`
+  ${leg(-12,78,-14,106,'#5a3a8a',17)}${leg(12,78,15,106,'#4a2f72',17)}
+  ${sandal(-25,108,'#3a2658')}${sandal(7,108,'#3a2658')}
+  <!-- coat of many colors: striped robe -->
+  <path d="M0 -8 C-28 -8 -38 10 -40 38 C-41 56 -37 72 -32 84 L32 84 C37 72 41 56 40 38 C38 10 28 -8 0 -8 Z" fill="#e0e0e0"/>
+  <path d="M0 -8 C-16 -6 -22 16 -23 42 L-23 84 L-32 84 C-37 72 -41 56 -40 38 C-38 10 -28 -8 0 -8 Z" fill="#c4c4c4" opacity="0.55"/>
+  <!-- vertical color stripes -->
+  <g opacity="0.95">
+    <path d="M-30 -2 Q-32 40 -26 82" fill="none" stroke="#c0392b" stroke-width="6"/>
+    <path d="M-17 -6 Q-18 40 -15 84" fill="none" stroke="#e8a23a" stroke-width="6"/>
+    <path d="M-3 -8 Q-3 40 -2 84" fill="none" stroke="#3c8a6a" stroke-width="6"/>
+    <path d="M11 -6 Q12 40 11 84" fill="none" stroke="#3f7fae" stroke-width="6"/>
+    <path d="M24 -2 Q28 40 22 82" fill="none" stroke="#7a4a9e" stroke-width="6"/>
+  </g>
+  <path d="M-32 84 L32 84" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  ${arm('M-24 6 Q-42 22 -38 48','#e0e0e0')}
+  ${arm('M24 6 Q42 22 38 48','#c8c8c8')}
+  ${hand(-38,50,'#e8b07a')}${hand(38,50,'#d99a64')}
+  <rect x="-7" y="-26" width="14" height="14" rx="5" fill="#e8b07a"/>
+  <circle cx="0" cy="-44" r="25" fill="#f0c090"/>
+  <!-- dark hair, neat -->
+  <path d="M-25 -46 Q-28 -72 0 -74 Q28 -72 25 -46 Q20 -62 0 -62 Q-20 -62 -25 -46 Z" fill="#2e2014"/>
+  <circle cx="-24" cy="-44" r="5" fill="#f0c090"/>
+  ${eyesOpen()}
+  <path d="M-15 -52 q5 -3 10 0 M5 -52 q5 -3 10 0" fill="none" stroke="#2e2014" stroke-width="2.6" stroke-linecap="round"/>
+  ${cheeks()}${nose()}${smile()}
+  <!-- a small starry dream sparkle above -->
+  <g fill="#f0d488">
+    <path d="M52 -54 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z"/>
+    <circle cx="40" cy="-34" r="3"/><circle cx="62" cy="-30" r="2.4"/>
+  </g>`},
+
+/* ---- SOLOMON (INTP) — wise king on a small throne ---- */
+"Solomon":{role:"steward",bg:{discTop:'#f0e0b0',discBot:'#caa23a'},art:`
+  <!-- throne back -->
+  <path d="M-46 -30 Q-50 -70 0 -74 Q50 -70 46 -30 L46 40 L-46 40 Z" fill="#b98a2e"/>
+  <path d="M-46 -30 Q-50 -70 0 -74 Q50 -70 46 -30" fill="none" stroke="#7a5a18" stroke-width="3"/>
+  <g fill="#e8c24a"><circle cx="-34" cy="-40" r="5"/><circle cx="34" cy="-40" r="5"/><circle cx="0" cy="-66" r="5"/></g>
+  ${leg(-13,80,-15,106,'#9c2e2e',18)}${leg(13,80,15,106,'#8a2424',18)}
+  ${sandal(-25,108,'#e8c24a')}${sandal(7,108,'#e8c24a')}
+  <!-- royal robe -->
+  <path d="M0 -6 C-30 -6 -40 12 -42 42 C-43 60 -39 78 -34 88 L34 88 C39 78 43 60 42 42 C40 12 30 -6 0 -6 Z" fill="#7a2e8a"/>
+  <path d="M0 -6 C-16 -4 -24 16 -25 44 L-25 88 L-34 88 C-39 78 -43 60 -42 42 C-40 12 -30 -6 0 -6 Z" fill="#5e2070" opacity="0.6"/>
+  <path d="M-34 88 L34 88" stroke="#e8c24a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M-16 -4 Q0 12 16 -4" fill="none" stroke="#e8c24a" stroke-width="5"/>
+  <!-- ermine collar -->
+  <path d="M-20 -2 Q0 18 20 -2 Q10 -14 0 -14 Q-10 -14 -20 -2 Z" fill="#f0eee6"/>
+  <g fill="#3a2a1a"><circle cx="-8" cy="0" r="1.6"/><circle cx="8" cy="0" r="1.6"/><circle cx="0" cy="6" r="1.6"/></g>
+  ${arm('M-26 10 Q-44 26 -40 50','#7a2e8a')}
+  ${arm('M26 10 Q44 24 44 48','#6a2478')}
+  ${hand(-40,52,'#e8b07a')}
+  <!-- hand holding scales of justice -->
+  ${hand(44,48,'#d99a64')}
+  <g transform="translate(44,48)">
+    <path d="M0 -2 L0 -20 M-14 -20 L14 -20" stroke="#7a5a18" stroke-width="2.6"/>
+    <path d="M-14 -20 Q-14 -8 -8 -8 Q-2 -8 -2 -20 Z M14 -20 Q14 -8 8 -8 Q2 -8 2 -20 Z" fill="#e8c24a"/>
+  </g>
+  <rect x="-7" y="-24" width="14" height="14" rx="5" fill="#e8b07a"/>
+  <circle cx="0" cy="-42" r="25" fill="#f0c090"/>
+  <!-- hair + beard, regal -->
+  <path d="M-25 -44 Q-28 -66 0 -68 Q28 -66 25 -44 Q20 -58 0 -58 Q-20 -58 -25 -44 Z" fill="#3a2a16"/>
+  <circle cx="-24" cy="-42" r="5" fill="#f0c090"/>
+  <path d="M-16 -22 Q-12 2 0 8 Q12 2 16 -22 Q8 -14 0 -16 Q-8 -14 -16 -22 Z" fill="#3a2a16"/>
+  ${eyesOpen()}
+  <path d="M-15 -50 q5 -3 10 0 M5 -50 q5 -3 10 0" fill="none" stroke="#3a2a16" stroke-width="2.6" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-7 -29 Q0 -24 7 -29" fill="none" stroke="#7a3a2a" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- golden crown -->
+  <path d="M-22 -58 L-22 -72 L-11 -64 L0 -76 L11 -64 L22 -72 L22 -58 Z" fill="#f0d048"/>
+  <path d="M-22 -58 L-22 -72 L-11 -64 L0 -76 L11 -64 L22 -72 L22 -58 Z" fill="none" stroke="#b98a2e" stroke-width="2"/>
+  <circle cx="0" cy="-64" r="3" fill="#c0392b"/>
+  <circle cx="-14" cy="-66" r="2.4" fill="#3f7fae"/><circle cx="14" cy="-66" r="2.4" fill="#3f7fae"/>`},
+
+/* ---- NEHEMIAH (ENTJ) — builder with trowel & wall ---- */
+"Nehemiah":{role:"steward",bg:{discTop:'#cbe0f4',discBot:'#5a8fc6'},art:`
+  <!-- stone wall behind, being built -->
+  <g transform="translate(40,38)">
+    <g fill="#c8a878" stroke="#8a6a48" stroke-width="1.6">
+      <rect x="0" y="0" width="22" height="13"/><rect x="22" y="0" width="20" height="13"/>
+      <rect x="-8" y="13" width="22" height="13"/><rect x="14" y="13" width="22" height="13"/>
+      <rect x="6" y="26" width="22" height="13"/><rect x="28" y="26" width="16" height="13"/>
+    </g>
+  </g>
+  ${leg(-12,78,-14,106,'#3a6a5a',17)}${leg(12,78,15,106,'#2e5a4a',17)}
+  ${sandal(-25,108,'#3a2658')}${sandal(7,108,'#3a2658')}
+  <path d="M0 -8 C-27 -8 -36 10 -38 38 C-39 56 -35 72 -30 84 L30 84 C35 72 39 56 38 38 C36 10 27 -8 0 -8 Z" fill="#c87a3a"/>
+  <path d="M0 -8 C-15 -6 -21 14 -22 40 L-22 84 L-30 84 C-35 72 -39 56 -38 38 C-36 10 -27 -8 0 -8 Z" fill="#a85e26" opacity="0.6"/>
+  <path d="M-30 84 L30 84" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-34 42 Q0 52 34 42" fill="none" stroke="#6e4423" stroke-width="8"/>
+  <!-- back arm holding a stone -->
+  ${arm('M24 8 Q40 20 36 40','#b86a2e')}
+  <rect x="28" y="38" width="20" height="13" fill="#c8a878" stroke="#8a6a48" stroke-width="1.6"/>
+  <!-- front arm with trowel -->
+  ${arm('M-24 8 Q-42 22 -36 46','#d98a4a')}
+  ${hand(-36,48,'#e8b07a')}
+  <g transform="translate(-36,48) rotate(40)">
+    <path d="M0 0 L0 -16" stroke="#6e4423" stroke-width="3.4"/>
+    <path d="M-9 -16 L9 -16 L0 -30 Z" fill="#c8c8c8" stroke="#8a8a8a" stroke-width="1.4"/>
+  </g>
+  <rect x="-7" y="-26" width="14" height="14" rx="5" fill="#e8b07a"/>
+  <circle cx="0" cy="-44" r="25" fill="#f0c090"/>
+  <path d="M-25 -46 Q-28 -70 0 -72 Q28 -70 25 -46 Q20 -60 0 -60 Q-20 -60 -25 -46 Z" fill="#26201a"/>
+  <circle cx="-24" cy="-44" r="5" fill="#f0c090"/>
+  <path d="M-16 -22 Q-12 -2 0 4 Q12 -2 16 -22 Q8 -16 0 -16 Q-8 -16 -16 -22 Z" fill="#26201a"/>
+  ${eyesOpen()}
+  <path d="M-16 -52 q6 -4 11 -1 M5 -53 q6 -3 11 1" fill="none" stroke="#26201a" stroke-width="2.8" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-7 -29 Q0 -24 7 -29" fill="none" stroke="#7a3a2a" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- simple worker's headband -->
+  <path d="M-24 -56 Q0 -64 24 -56" fill="none" stroke="#3f7fae" stroke-width="5" stroke-linecap="round"/>`},
+
+/* ---- PAUL (ENTP) — apostle with scroll, in chains ---- */
+"Paul":{role:"steward",bg:{discTop:'#f0e0b0',discBot:'#caa23a'},art:`
+  ${leg(-12,78,-14,106,'#7a5a2a',17)}${leg(12,78,15,106,'#6a4a1e',17)}
+  ${sandal(-25,108,'#4a3010')}${sandal(7,108,'#4a3010')}
+  <path d="M0 -8 C-28 -8 -38 10 -40 38 C-41 56 -37 72 -32 84 L32 84 C37 72 41 56 40 38 C38 10 28 -8 0 -8 Z" fill="#d8d2c4"/>
+  <path d="M0 -8 C-16 -6 -22 14 -23 40 L-23 84 L-32 84 C-37 72 -41 56 -40 38 C-38 10 -28 -8 0 -8 Z" fill="#bdb6a4" opacity="0.6"/>
+  <path d="M-32 84 L32 84" stroke="#9c7a3a" stroke-width="5" stroke-linecap="round"/>
+  <!-- red mantle across chest -->
+  <path d="M-26 2 Q0 24 30 -4 L34 8 Q4 36 -24 14 Z" fill="#c0392b"/>
+  ${arm('M-24 8 Q-42 22 -38 46','#d8d2c4')}
+  ${hand(-38,48,'#e0a878')}
+  <!-- chain on the front wrist -->
+  <g stroke="#8a8a8a" stroke-width="2.4" fill="none">
+    <circle cx="-38" cy="56" r="3.4"/><circle cx="-38" cy="63" r="3.4"/><circle cx="-38" cy="70" r="3.4"/>
+  </g>
+  <!-- back arm holding scroll -->
+  ${arm('M24 8 Q42 22 36 44','#c4bdab')}
+  ${hand(36,46,'#d99a64')}
+  <g transform="translate(40,44) rotate(20)">
+    <rect x="-5" y="-22" width="10" height="44" rx="5" fill="#f0e6c8" stroke="#c8b888" stroke-width="1.6"/>
+    <circle cx="0" cy="-22" r="5" fill="#e0d0a0"/><circle cx="0" cy="22" r="5" fill="#e0d0a0"/>
+    <g stroke="#9c8a5a" stroke-width="1.3"><path d="M-2 -10 H2 M-2 -2 H2 M-2 6 H2"/></g>
+  </g>
+  <rect x="-7" y="-26" width="14" height="14" rx="5" fill="#e0a878"/>
+  <circle cx="0" cy="-44" r="24" fill="#e8b888"/>
+  <!-- balding head, fringe of hair -->
+  <path d="M-24 -46 Q-24 -58 -14 -62 Q-18 -52 -22 -44 Z" fill="#5a4a36"/>
+  <path d="M24 -46 Q24 -58 14 -62 Q18 -52 22 -44 Z" fill="#5a4a36"/>
+  <path d="M-22 -42 Q-24 -30 -18 -22 Q-22 -34 -20 -44 Z" fill="#5a4a36"/>
+  <path d="M22 -42 Q24 -30 18 -22 Q22 -34 20 -44 Z" fill="#5a4a36"/>
+  <circle cx="-23" cy="-42" r="5" fill="#e8b888"/>
+  <!-- full dark beard -->
+  <path d="M-18 -26 Q-22 -2 -14 16 Q-6 28 0 28 Q6 28 14 16 Q22 -2 18 -26 Q10 -16 0 -18 Q-10 -16 -18 -26 Z" fill="#5a4a36"/>
+  <g stroke="#43361f" stroke-width="1.2" opacity="0.7"><path d="M-7 -8 Q-8 8 0 20 M7 -8 Q8 8 0 20"/></g>
+  ${eyesOpen()}
+  <path d="M-16 -50 q6 -4 11 -1 M5 -51 q6 -3 11 1" fill="none" stroke="#5a4a36" stroke-width="2.8" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-6 -28 Q0 -24 6 -28" fill="none" stroke="#7a3a2a" stroke-width="2.4" stroke-linecap="round"/>`}
+,
+
+/* ---- SAMUEL (INFJ) — boy prophet with lamp, listening ---- */
+"Samuel":{role:"voice",bg:{discTop:'#e0d0ee',discBot:'#9070b8'},art:`
+  ${leg(-11,76,-13,104,'#8a7a5a',16)}${leg(11,76,13,104,'#7a6a4a',16)}
+  ${sandal(-23,106,'#5a4a30')}${sandal(7,106,'#5a4a30')}
+  <!-- simple linen tunic, child-sized -->
+  <path d="M0 -6 C-24 -6 -32 10 -34 36 C-35 52 -32 66 -28 78 L28 78 C32 66 35 52 34 36 C32 10 24 -6 0 -6 Z" fill="#f0ead8"/>
+  <path d="M0 -6 C-13 -4 -19 14 -20 38 L-20 78 L-28 78 C-32 66 -35 52 -34 36 C-32 10 -24 -6 0 -6 Z" fill="#d8d0bc" opacity="0.6"/>
+  <path d="M-28 78 L28 78" stroke="#c0a86a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M-30 38 Q0 47 30 38" fill="none" stroke="#9c7a3a" stroke-width="6"/>
+  <!-- back arm -->
+  ${arm('M22 8 Q36 20 32 40','#e6e0ce')}
+  ${hand(32,42,'#e8c89a')}
+  <!-- front arm holding a small oil lamp aglow -->
+  ${arm('M-22 8 Q-38 20 -32 40','#f0ead8')}
+  ${hand(-32,42,'#f0d2a4')}
+  <g transform="translate(-32,42)">
+    <path d="M-9 2 Q-9 -6 0 -6 Q9 -6 9 2 Q9 8 0 8 Q-9 8 -9 2 Z" fill="#c8a04a" stroke="#8a6a28" stroke-width="1.4"/>
+    <path d="M-9 0 L-16 -2" stroke="#c8a04a" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="-16" cy="-6" rx="4" ry="6" fill="#f0d048"/>
+    <ellipse cx="-16" cy="-7" rx="2" ry="3.4" fill="#fff" opacity="0.8"/>
+  </g>
+  <rect x="-6" y="-24" width="12" height="13" rx="5" fill="#e8c89a"/>
+  <circle cx="0" cy="-42" r="24" fill="#f3d3a3"/>
+  <!-- youthful dark hair -->
+  <path d="M-24 -44 Q-27 -68 0 -70 Q27 -68 24 -44 Q19 -60 0 -60 Q-19 -60 -24 -44 Z" fill="#3a2a18"/>
+  <circle cx="-23" cy="-42" r="5" fill="#f3d3a3"/>
+  <!-- wide attentive eyes (listening) -->
+  <ellipse cx="-9" cy="-42" rx="4.6" ry="5.6" fill="#3a2a1a"/><ellipse cx="10" cy="-42" rx="4.6" ry="5.6" fill="#3a2a1a"/>
+  <circle cx="-7.2" cy="-44.4" r="1.7" fill="#fff"/><circle cx="11.8" cy="-44.4" r="1.7" fill="#fff"/>
+  <path d="M-15 -50 q5 -3 10 0 M5 -50 q5 -3 10 0" fill="none" stroke="#3a2a18" stroke-width="2.4" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-5 -28 Q0 -24 5 -28" fill="none" stroke="#7a3a2a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- soft "voice in the night" sparkles -->
+  <g fill="#f0d488" opacity="0.9"><circle cx="46" cy="-50" r="3"/><circle cx="54" cy="-34" r="2.2"/><circle cx="40" cy="-30" r="2"/></g>`},
+
+/* ---- MARY OF BETHANY (INFP) — kneeling, alabaster jar ---- */
+"Mary of Bethany":{role:"voice",bg:{discTop:'#f0d4e4',discBot:'#c878a0'},art:`
+  <!-- kneeling pose: robe pools at the base -->
+  <path d="M0 -4 C-30 -4 -40 16 -42 48 C-44 70 -40 86 -30 92 Q0 100 30 92 C40 86 44 70 42 48 C40 16 30 -4 0 -4 Z" fill="#b0507a"/>
+  <path d="M0 -4 C-16 -2 -24 20 -26 50 Q-28 76 -22 90 Q-10 96 0 96 L0 -4 Z" fill="#934060" opacity="0.6"/>
+  <path d="M-30 92 Q0 100 30 92" fill="none" stroke="#e8c24a" stroke-width="5"/>
+  <!-- veil over hair, draping down -->
+  <path d="M-26 -38 Q-34 0 -28 44 L-18 42 Q-22 0 -16 -40 Z" fill="#e6b8cc"/>
+  <!-- back arm -->
+  ${arm('M22 10 Q36 26 30 46','#a04a6e')}
+  <!-- front arm cradling alabaster jar -->
+  ${arm('M-22 10 Q-36 28 -26 48','#b0507a')}
+  ${hand(-26,50,'#f0c8a0')}${hand(30,48,'#e0b48c')}
+  <!-- the alabaster jar of perfume -->
+  <g transform="translate(2,54)">
+    <path d="M-11 6 Q-13 -10 -7 -16 L7 -16 Q13 -10 11 6 Q11 16 0 16 Q-11 16 -11 6 Z" fill="#f0ead8" stroke="#c8b89a" stroke-width="1.6"/>
+    <rect x="-5" y="-22" width="10" height="8" rx="2" fill="#e0d0b0" stroke="#c8b89a" stroke-width="1.4"/>
+    <path d="M-8 -2 Q0 4 8 -2" fill="none" stroke="#c8b89a" stroke-width="1.4"/>
+    <!-- fragrance wisps -->
+    <path d="M0 -24 q-4 -6 0 -12 M5 -24 q4 -6 0 -12" fill="none" stroke="#e6b8cc" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <rect x="-6" y="-24" width="12" height="13" rx="5" fill="#f0c8a0"/>
+  <circle cx="0" cy="-42" r="24" fill="#f7d6b0"/>
+  <!-- hair under veil -->
+  <path d="M-24 -44 Q-26 -64 0 -66 Q26 -64 24 -44 Q18 -56 0 -56 Q-18 -56 -24 -44 Z" fill="#4a3322"/>
+  <path d="M-25 -46 Q-32 -60 -20 -68 Q-26 -54 -22 -42 Z" fill="#e6b8cc"/>
+  <path d="M25 -46 Q32 -60 20 -68 Q26 -54 22 -42 Z" fill="#e6b8cc"/>
+  <circle cx="-23" cy="-42" r="5" fill="#f7d6b0"/>
+  <!-- gentle, devoted eyes (softly closed, looking down) -->
+  <path d="M-13 -41 q4 4 8 0 M5 -41 q4 4 8 0" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M-15 -49 q5 -3 10 0 M5 -49 q5 -3 10 0" fill="none" stroke="#4a3322" stroke-width="2.2" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-5 -28 Q0 -25 5 -28" fill="none" stroke="#7a3a2a" stroke-width="2.4" stroke-linecap="round"/>`},
+
+/* ---- MOSES (ENFJ) — staff, tablets, radiant face ---- */
+"Moses":{role:"voice",bg:{discTop:'#e0d0ee',discBot:'#9070b8'},art:`
+  ${leg(-12,80,-14,108,'#7a4a2a',18)}${leg(12,80,15,108,'#6a3a1e',18)}
+  ${sandal(-25,110,'#4a2e14')}${sandal(7,110,'#4a2e14')}
+  <path d="M0 -6 C-30 -6 -40 12 -42 42 C-43 60 -39 78 -34 90 L34 90 C39 78 43 60 42 42 C40 12 30 -6 0 -6 Z" fill="#9c4a3a"/>
+  <path d="M0 -6 C-16 -4 -24 16 -25 46 L-25 90 L-34 90 C-39 78 -43 60 -42 42 C-40 12 -30 -6 0 -6 Z" fill="#7e3628" opacity="0.65"/>
+  <path d="M-34 90 L34 90" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-36 44 Q0 54 36 44" fill="none" stroke="#5a3717" stroke-width="7"/>
+  <!-- back arm holding the staff -->
+  ${arm('M26 8 Q44 24 40 50','#8a3e30')}
+  <path d="M40 -42 L44 70" stroke="#6e4423" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 -42 q-9 -5 -4 -14" fill="none" stroke="#6e4423" stroke-width="5"/>
+  <!-- front arm holding the tablets -->
+  ${arm('M-26 10 Q-42 26 -34 48','#9c4a3a')}
+  ${hand(-34,50,'#e0a878')}${hand(40,52,'#d09060')}
+  <g transform="translate(-30,46)">
+    <path d="M-13 14 Q-13 -14 0 -14 Q13 -14 13 14 Z" fill="#cdbb96" stroke="#9c8a5a" stroke-width="2"/>
+    <g stroke="#7a6a42" stroke-width="1.5"><path d="M-7 -4 H7 M-7 2 H7 M-7 8 H7"/></g>
+  </g>
+  <rect x="-7" y="-24" width="14" height="14" rx="5" fill="#e0a878"/>
+  <circle cx="0" cy="-42" r="25" fill="#e8b282"/>
+  <!-- radiant glow ring (face shone) -->
+  <circle cx="0" cy="-42" r="31" fill="none" stroke="#f0d488" stroke-width="3" opacity="0.85"/>
+  <g stroke="#f0d488" stroke-width="2.6" stroke-linecap="round" opacity="0.9">
+    <path d="M0 -76 L0 -84"/><path d="M22 -68 L27 -75"/><path d="M-22 -68 L-27 -75"/>
+    <path d="M34 -46 L42 -48"/><path d="M-34 -46 L-42 -48"/>
+  </g>
+  <!-- white-streaked hair + big beard -->
+  <path d="M-25 -44 Q-28 -66 0 -68 Q28 -66 25 -44 Q20 -58 0 -58 Q-20 -58 -25 -44 Z" fill="#d8d0c0"/>
+  <circle cx="-24" cy="-42" r="5" fill="#e8b282"/>
+  <path d="M-19 -24 Q-24 2 -16 20 Q-8 32 0 32 Q8 32 16 20 Q24 2 19 -24 Q11 -14 0 -16 Q-11 -14 -19 -24 Z" fill="#e2dccd"/>
+  <g stroke="#c4bca8" stroke-width="1.2" opacity="0.8"><path d="M-8 -6 Q-9 12 0 24 M8 -6 Q9 12 0 24"/></g>
+  ${eyesOpen()}
+  <path d="M-16 -50 q6 -4 11 -1 M5 -51 q6 -3 11 1" fill="none" stroke="#d8d0c0" stroke-width="3" stroke-linecap="round"/>
+  ${cheeks()}${nose()}`},
+
+/* ---- DAVID (ENFP) — young shepherd with harp ---- */
+"David":{role:"voice",bg:{discTop:'#f0d4e4',discBot:'#c878a0'},art:`
+  ${arm('M-20 6 Q-40 18 -44 44','#caa05a')}
+  ${hand(-44,46,'#f0c98f')}
+  ${leg(-13,70,-15,108,'#b97f3e',17)}${leg(13,70,16,108,'#caa05a',17)}
+  ${sandal(-24,110,'#6e4423')}${sandal(8,110,'#5a3717')}
+  <path d="M0 -10 C-26 -10 -34 6 -36 30 C-37 46 -34 62 -30 74 L30 74 C34 62 37 46 36 30 C34 6 26 -10 0 -10 Z" fill="#3f7fae"/>
+  <path d="M0 -10 C-14 -8 -20 12 -21 36 L-21 74 L-30 74 C-34 62 -37 46 -36 30 C-34 6 -26 -10 0 -10 Z" fill="#2f6592" opacity="0.65"/>
+  <path d="M-30 74 L30 74" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-14 -6 Q0 6 14 -6" fill="none" stroke="#e8c24a" stroke-width="4"/>
+  <path d="M-33 40 Q0 50 33 40" fill="none" stroke="#7a4a1e" stroke-width="9"/>
+  <rect x="-6" y="38" width="12" height="11" rx="2" fill="#e8c24a"/>
+  <path d="M22 46 Q34 58 28 74" fill="none" stroke="#8a5a2a" stroke-width="4"/>
+  <ellipse cx="28" cy="76" rx="6" ry="4" fill="#8a5a2a"/>
+  <g transform="translate(-40,30) rotate(-12)">
+    <path d="M0 0 Q-22 -26 -8 -54" fill="none" stroke="#c98a2e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M0 0 L-8 -54" stroke="#a8701e" stroke-width="6" stroke-linecap="round"/>
+    <g stroke="#f0d488" stroke-width="1.7"><path d="M-3 -8 L-5.5 -44"/><path d="M-7 -10 L-9 -42"/><path d="M-11 -13 L-12.5 -39"/><path d="M-15 -17 L-16 -35"/></g>
+    <ellipse cx="-1" cy="2" rx="6" ry="4.5" fill="#a8701e"/>
+  </g>
+  ${arm('M22 4 Q40 18 30 40','#f0c98f')}
+  ${hand(-30,36,'#f7d9a8')}
+  <rect x="-7" y="-26" width="14" height="14" rx="5" fill="#f0c98f"/>
+  <circle cx="0" cy="-44" r="25" fill="#f7d9a8"/>
+  <path d="M-25 -48 Q-30 -74 0 -76 Q30 -74 25 -48 Q22 -60 14 -62 Q18 -54 10 -58 Q12 -50 4 -56 Q4 -49 -3 -56 Q-4 -50 -11 -57 Q-9 -52 -16 -60 Q-12 -52 -22 -58 Q-22 -54 -25 -48 Z" fill="#4a3320"/>
+  <circle cx="-24" cy="-44" r="5" fill="#f0c98f"/>
+  <path d="M-15 -52 q5 -4 10 -1 M5 -53 q5 -3 10 1" fill="none" stroke="#4a3320" stroke-width="2.6" stroke-linecap="round"/>
+  ${eyesOpen()}${cheeks()}${nose()}
+  <path d="M-9 -30 Q0 -22 9 -30" fill="none" stroke="#7a3a2a" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M-24 -56 Q0 -66 24 -56" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="0" cy="-64" r="3.4" fill="#e8c24a"/>
+  <g fill="#7a2e2e" opacity="0.9">
+    <g transform="translate(50,-30)"><ellipse cx="0" cy="6" rx="4" ry="3" transform="rotate(-20)"/><path d="M3.5 5 L5 -10" stroke="#7a2e2e" stroke-width="2"/></g>
+    <g transform="translate(62,-2)"><ellipse cx="0" cy="5" rx="3.3" ry="2.6" transform="rotate(-20)"/><path d="M3 4 L4.2 -8" stroke="#7a2e2e" stroke-width="1.7"/></g>
+  </g>`}
+,
+
+/* ---- NOAH (ISTJ) — round elder hugging the ark ---- */
+"Noah":{role:"keeper",bg:{discTop:'#aee0e8',discBot:'#4aa6c0'},art:`
+  ${leg(-12,78,-13,104,'#8a5a2a',18)}${leg(12,78,13,104,'#7a4a1e',18)}
+  ${sandal(-23,106,'#5a3717')}${sandal(5,106,'#5a3717')}
+  <path d="M0 -6 C-32 -6 -44 14 -46 44 C-47 62 -42 80 -36 90 L36 90 C42 80 47 62 46 44 C44 14 32 -6 0 -6 Z" fill="#9c6a32"/>
+  <path d="M0 -6 C-18 -4 -26 18 -27 48 L-27 90 L-36 90 C-42 80 -47 62 -46 44 C-44 14 -32 -6 0 -6 Z" fill="#7a4a1e" opacity="0.7"/>
+  <path d="M-36 90 L36 90" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-40 48 Q0 60 40 48" fill="none" stroke="#5a3717" stroke-width="7"/>
+  <path d="M-30 0 Q0 22 30 0 Q20 -12 0 -12 Q-20 -12 -30 0 Z" fill="#b9863e"/>
+  ${arm('M28 14 Q44 30 30 50','#c98a4e')}
+  <g transform="translate(0,52)">
+    <path d="M-34 6 Q-30 22 0 22 Q30 22 34 6 L29 -2 L-29 -2 Z" fill="#6e4423"/>
+    <path d="M-34 6 Q-30 22 0 22 Q30 22 34 6 L29 -2 L-29 -2 Z" fill="none" stroke="#3a2410" stroke-width="2.4"/>
+    <rect x="-22" y="-18" width="44" height="16" rx="2" fill="#8a5a2a" stroke="#3a2410" stroke-width="2.2"/>
+    <path d="M-26 -18 L0 -28 L26 -18 Z" fill="#a8701e" stroke="#3a2410" stroke-width="2.2"/>
+    <path d="M6 -18 Q8 -34 14 -36" fill="none" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="15" cy="-37" r="4" fill="#e8c24a"/><circle cx="16.5" cy="-38" r="1.2" fill="#3a2410"/>
+  </g>
+  ${arm('M-28 14 Q-44 32 -30 52','#d99a5e')}
+  ${hand(-30,52,'#f0c98f')}${hand(30,50,'#e0b478')}
+  <rect x="-8" y="-20" width="16" height="14" rx="6" fill="#f0c98f"/>
+  <circle cx="0" cy="-40" r="27" fill="#f5d6a2"/>
+  <path d="M-27 -42 Q-30 -58 -16 -62 Q-20 -52 -25 -44 Z" fill="#eceae0"/>
+  <path d="M27 -42 Q30 -58 16 -62 Q20 -52 25 -44 Z" fill="#eceae0"/>
+  <circle cx="-26" cy="-38" r="5.5" fill="#f0c98f"/><circle cx="26" cy="-38" r="5.5" fill="#f0c98f"/>
+  <path d="M-17 -46 q6 -5 12 -1 M5 -47 q6 -4 12 1" fill="none" stroke="#eceae0" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M-13 -39 q4 4 8 0 M5 -39 q4 4 8 0" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-7 -24 Q0 -18 7 -24" fill="none" stroke="#7a3a2a" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M-20 -28 Q-26 -6 -20 14 Q-12 30 0 32 Q12 30 20 14 Q26 -6 20 -28 Q14 -16 0 -18 Q-14 -16 -20 -28 Z" fill="#f0eee6"/>
+  <path d="M-10 -25 Q0 -20 10 -25 Q4 -28 0 -26 Q-4 -28 -10 -25 Z" fill="#f0eee6"/>
+  <g transform="translate(58,-60)">
+    <ellipse cx="0" cy="0" rx="10" ry="7" fill="#ffffff"/>
+    <path d="M-8 -2 Q-15 -8 -19 -2 Q-13 1 -8 3 Z" fill="#eef0f2"/>
+    <path d="M8 -3 L15 -6 L13 1 Z" fill="#ffffff"/>
+    <circle cx="10" cy="-3" r="2.8" fill="#ffffff"/><circle cx="11" cy="-4" r="1" fill="#2a2118"/>
+    <g transform="translate(13,2)"><path d="M0 0 Q6 4 11 3" stroke="#5a8a4a" stroke-width="1.8" fill="none"/><ellipse cx="5" cy="3" rx="2.6" ry="1.5" fill="#5a8a4a"/><ellipse cx="10" cy="2" rx="2.6" ry="1.5" fill="#5a8a4a"/></g>
+  </g>
+  <g fill="none" stroke-width="3.2" opacity="0.85">
+    <path d="M-66 -50 A24 24 0 0 1 -20 -54" stroke="#c0392b"/>
+    <path d="M-64 -44 A20 20 0 0 1 -24 -48" stroke="#e8a23a"/>
+    <path d="M-62 -38 A16 16 0 0 1 -28 -42" stroke="#5a8a4a"/>
+  </g>`},
+
+/* ---- RUTH (ISFJ) — gleaning, sheaf of wheat ---- */
+"Ruth":{role:"keeper",bg:{discTop:'#c6e6c8',discBot:'#5aa86a'},art:`
+  <!-- slightly bent gleaning pose -->
+  ${leg(-10,76,-16,104,'#8a6a3a',16)}${leg(13,76,17,104,'#7a5a2e',16)}
+  ${sandal(-26,106,'#5a4020')}${sandal(9,106,'#5a4020')}
+  <path d="M0 -4 C-26 -4 -36 14 -38 42 C-39 58 -35 74 -30 84 L30 84 C35 74 39 58 38 42 C36 14 26 -4 0 -4 Z" fill="#3c8a6a"/>
+  <path d="M0 -4 C-14 -2 -20 18 -21 44 L-21 84 L-30 84 C-35 74 -39 58 -38 42 C-36 14 -26 -4 0 -4 Z" fill="#2e6e52" opacity="0.6"/>
+  <path d="M-30 84 L30 84" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-32 40 Q0 50 32 40" fill="none" stroke="#9c7a3a" stroke-width="6"/>
+  <!-- head shawl draping over shoulders -->
+  <path d="M-26 -40 Q-40 -6 -30 40 L-20 38 Q-26 -4 -16 -42 Z" fill="#d8a85a"/>
+  <path d="M26 -40 Q40 -6 30 40 L20 38 Q26 -4 16 -42 Z" fill="#c89a4e"/>
+  ${arm('M22 8 Q38 22 32 44','#358062')}
+  ${hand(32,46,'#e8b888')}
+  <!-- front arm cradling a wheat sheaf -->
+  ${arm('M-22 10 Q-36 26 -28 46','#3c8a6a')}
+  ${hand(-28,48,'#f0c8a0')}
+  <g transform="translate(-14,40) rotate(-18)">
+    <g stroke="#c8a23a" stroke-width="2.6" stroke-linecap="round">
+      <path d="M0 24 L-6 -22"/><path d="M0 24 L0 -26"/><path d="M0 24 L6 -22"/><path d="M0 24 L-11 -16"/><path d="M0 24 L11 -16"/>
+    </g>
+    <g fill="#e8c24a">
+      <ellipse cx="-6" cy="-22" rx="3.4" ry="7"/><ellipse cx="0" cy="-26" rx="3.4" ry="7.5"/>
+      <ellipse cx="6" cy="-22" rx="3.4" ry="7"/><ellipse cx="-11" cy="-16" rx="3" ry="6"/><ellipse cx="11" cy="-16" rx="3" ry="6"/>
+    </g>
+    <path d="M-8 22 Q0 28 8 22" fill="none" stroke="#9c7a2a" stroke-width="3"/>
+  </g>
+  <rect x="-6" y="-24" width="12" height="13" rx="5" fill="#f0c8a0"/>
+  <circle cx="0" cy="-42" r="24" fill="#f7d6b0"/>
+  <!-- hair mostly under shawl -->
+  <path d="M-23 -46 Q-22 -60 0 -62 Q22 -60 23 -46 Q16 -54 0 -54 Q-16 -54 -23 -46 Z" fill="#3a2818"/>
+  <path d="M-24 -44 Q-30 -54 -20 -64 Q-26 -52 -22 -42 Z" fill="#d8a85a"/>
+  <path d="M24 -44 Q30 -54 20 -64 Q26 -52 22 -42 Z" fill="#c89a4e"/>
+  <circle cx="-22" cy="-42" r="5" fill="#f7d6b0"/>
+  ${eyesKind()}
+  <path d="M-15 -50 q5 -3 10 0 M5 -50 q5 -3 10 0" fill="none" stroke="#3a2818" stroke-width="2.4" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-6 -31 Q0 -26 6 -31" fill="none" stroke="#7a3a2a" stroke-width="2.6" stroke-linecap="round"/>`},
+
+/* ---- JOSHUA (ESTJ) — commander, sword & shield ---- */
+"Joshua":{role:"keeper",bg:{discTop:'#c6e6c8',discBot:'#5aa86a'},art:`
+  ${leg(-13,80,-15,108,'#5a4a30',18)}${leg(13,80,15,108,'#4a3a24',18)}
+  <path d="M-25 110 q11 8 22 2 M3 110 q11 8 22 2" fill="none" stroke="#3a2a16" stroke-width="9" stroke-linecap="round"/>
+  <!-- tunic + armor -->
+  <path d="M0 -6 C-29 -6 -39 12 -41 42 C-42 60 -38 76 -33 88 L33 88 C38 76 42 60 41 42 C39 12 29 -6 0 -6 Z" fill="#8a6a3a"/>
+  <path d="M0 -6 C-15 -4 -23 16 -24 44 L-24 88 L-33 88 C-38 76 -42 60 -41 42 C-39 12 -29 -6 0 -6 Z" fill="#6e5228" opacity="0.6"/>
+  <path d="M-33 88 L33 88" stroke="#5a3717" stroke-width="5" stroke-linecap="round"/>
+  <!-- bronze breastplate -->
+  <path d="M0 -8 C-22 -8 -28 8 -28 28 Q0 40 28 28 C28 8 22 -8 0 -8 Z" fill="#c89a3a"/>
+  <path d="M0 -8 C-12 -6 -16 8 -16 28 Q-8 32 0 33 L0 -8 Z" fill="#a8801e" opacity="0.5"/>
+  <g stroke="#8a6a1e" stroke-width="1.8" fill="none"><path d="M-20 6 Q0 16 20 6 M-22 18 Q0 28 22 18"/></g>
+  <path d="M-26 4 Q0 22 26 4" fill="none" stroke="#7a5a18" stroke-width="3"/>
+  <!-- back arm with round shield -->
+  ${arm('M26 10 Q44 22 42 46','#7a5a2e')}
+  <circle cx="44" cy="50" r="17" fill="#b98a2e" stroke="#7a5a18" stroke-width="2.6"/>
+  <circle cx="44" cy="50" r="9" fill="none" stroke="#7a5a18" stroke-width="2.2"/>
+  <circle cx="44" cy="50" r="3.4" fill="#e8c24a"/>
+  <!-- front arm raising a sword -->
+  ${arm('M-24 8 Q-40 0 -38 -22','#8a6a3a')}
+  ${hand(-38,-24,'#e0a878')}
+  <g transform="translate(-38,-26)">
+    <path d="M0 6 L0 -44" stroke="#d8d8d8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -44 L-4 -38 M0 -44 L4 -38" stroke="#d8d8d8" stroke-width="3"/>
+    <path d="M-10 6 L10 6" stroke="#b98a2e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 6 L0 16" stroke="#7a5a18" stroke-width="5"/>
+  </g>
+  <rect x="-7" y="-24" width="14" height="14" rx="5" fill="#e0a878"/>
+  <circle cx="0" cy="-42" r="25" fill="#e8b282"/>
+  <!-- short practical hair + beard -->
+  <path d="M-25 -44 Q-27 -66 0 -68 Q27 -66 25 -44 Q19 -58 0 -58 Q-19 -58 -25 -44 Z" fill="#2e2418"/>
+  <circle cx="-24" cy="-42" r="5" fill="#e8b282"/>
+  <path d="M-16 -22 Q-13 0 0 6 Q13 0 16 -22 Q8 -14 0 -16 Q-8 -14 -16 -22 Z" fill="#2e2418"/>
+  ${eyesOpen()}
+  <path d="M-16 -50 q6 -3 11 0 M5 -50 q6 -3 11 0" fill="none" stroke="#2e2418" stroke-width="3" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-6 -28 Q0 -24 6 -28" fill="none" stroke="#7a3a2a" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- bronze helmet band -->
+  <path d="M-25 -54 Q0 -64 25 -54" fill="none" stroke="#c89a3a" stroke-width="6" stroke-linecap="round"/>`},
+
+/* ---- MARTHA (ESFJ) — hospitable, serving bowl & spoon ---- */
+"Martha":{role:"keeper",bg:{discTop:'#cdeccf',discBot:'#5aa86a'},art:`
+  ${leg(-11,78,-13,106,'#7a5a8a',16)}${leg(11,78,13,106,'#6a4a7a',16)}
+  ${sandal(-23,108,'#4a3a58')}${sandal(7,108,'#4a3a58')}
+  <path d="M0 -4 C-28 -4 -38 14 -40 44 C-41 62 -37 78 -32 88 L32 88 C37 78 41 62 40 44 C38 14 28 -4 0 -4 Z" fill="#3c8a6a"/>
+  <path d="M0 -4 C-15 -2 -22 18 -23 46 L-23 88 L-32 88 C-37 78 -41 62 -40 44 C-38 14 -28 -4 0 -4 Z" fill="#2e6e52" opacity="0.6"/>
+  <path d="M-32 88 L32 88" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <!-- apron -->
+  <path d="M-16 8 Q-20 44 -14 72 L14 72 Q20 44 16 8 Q0 18 -16 8 Z" fill="#f0ead8"/>
+  <path d="M-16 8 Q0 18 16 8" fill="none" stroke="#d8d0bc" stroke-width="2"/>
+  <path d="M-30 42 Q0 52 30 42" fill="none" stroke="#c8a04a" stroke-width="5"/>
+  <!-- back arm -->
+  ${arm('M24 8 Q40 22 34 44','#358062')}
+  ${hand(34,46,'#e8b888')}
+  <!-- front arm holding a serving bowl -->
+  ${arm('M-24 10 Q-40 24 -32 44','#3c8a6a')}
+  ${hand(-32,46,'#f0c8a0')}
+  <g transform="translate(-6,52)">
+    <path d="M-18 0 Q-18 16 0 16 Q18 16 18 0 Z" fill="#c87a3a" stroke="#9c5a26" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="18" ry="5" fill="#e89a4a"/>
+    <ellipse cx="0" cy="-1" rx="13" ry="3" fill="#f0c060"/>
+    <!-- steam wisps -->
+    <path d="M-6 -6 q-3 -6 0 -11 M6 -6 q3 -6 0 -11 M0 -8 q-3 -7 0 -13" fill="none" stroke="#f0ead8" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <!-- wooden spoon -->
+    <path d="M16 -2 L30 -20" stroke="#9c7a3a" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="31" cy="-22" rx="5" ry="6.5" fill="#9c7a3a" transform="rotate(40 31 -22)"/>
+  </g>
+  <rect x="-6" y="-24" width="12" height="13" rx="5" fill="#f0c8a0"/>
+  <circle cx="0" cy="-42" r="24" fill="#f7d6b0"/>
+  <!-- hair tied back with a kerchief -->
+  <path d="M-24 -44 Q-26 -66 0 -68 Q26 -66 24 -44 Q18 -58 0 -58 Q-18 -58 -24 -44 Z" fill="#5a3a22"/>
+  <path d="M-25 -50 Q0 -64 25 -50 Q24 -58 0 -60 Q-24 -58 -25 -50 Z" fill="#c0392b"/>
+  <path d="M22 -52 q10 -2 14 4 q-8 0 -13 4 z" fill="#c0392b"/>
+  <circle cx="-23" cy="-42" r="5" fill="#f7d6b0"/>
+  ${eyesOpen()}
+  <path d="M-15 -50 q5 -3 10 0 M5 -50 q5 -3 10 0" fill="none" stroke="#5a3a22" stroke-width="2.4" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-7 -30 Q0 -23 7 -30" fill="none" stroke="#7a3a2a" stroke-width="2.8" stroke-linecap="round"/>`}
+,
+
+/* ---- GIDEON (ISTP) — cautious warrior, torch & fleece ---- */
+"Gideon":{role:"venturer",bg:{discTop:'#ffe0a0',discBot:'#f0a838'},art:`
+  ${leg(-13,78,-15,106,'#6a4a2a',17)}${leg(13,78,15,106,'#5a3a1e',17)}
+  ${sandal(-25,108,'#3a2410')}${sandal(7,108,'#3a2410')}
+  <path d="M0 -6 C-28 -6 -38 12 -40 40 C-41 58 -37 74 -32 86 L32 86 C37 74 41 58 40 40 C38 12 28 -6 0 -6 Z" fill="#9c7a3a"/>
+  <path d="M0 -6 C-15 -4 -22 14 -23 42 L-23 86 L-32 86 C-37 74 -41 58 -40 40 C-38 12 -28 -6 0 -6 Z" fill="#7e5e26" opacity="0.6"/>
+  <path d="M-32 86 L32 86" stroke="#5a3717" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-34 42 Q0 52 34 42" fill="none" stroke="#5a3717" stroke-width="7"/>
+  <!-- leather chest strap -->
+  <path d="M-22 0 L20 36" stroke="#6e4423" stroke-width="6"/>
+  <!-- back arm holding the wool fleece -->
+  ${arm('M24 10 Q40 24 36 46','#8a6a2e')}
+  <g transform="translate(40,50)">
+    <ellipse cx="0" cy="0" rx="14" ry="11" fill="#f0ead8"/>
+    <g fill="#e0d8c4"><circle cx="-7" cy="-3" r="4"/><circle cx="4" cy="-5" r="4.5"/><circle cx="8" cy="2" r="4"/><circle cx="-3" cy="4" r="4.5"/><circle cx="-9" cy="3" r="3.4"/></g>
+    <!-- dew drops -->
+    <circle cx="-4" cy="9" r="2" fill="#7fb0d8"/><circle cx="6" cy="8" r="1.7" fill="#7fb0d8"/>
+  </g>
+  <!-- front arm raising a torch -->
+  ${arm('M-24 8 Q-40 0 -38 -22','#9c7a3a')}
+  ${hand(-38,-24,'#e0a878')}
+  <g transform="translate(-38,-26)">
+    <path d="M0 8 L0 -20" stroke="#6e4423" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 -20 Q-9 -30 -4 -44 Q0 -34 3 -46 Q8 -32 6 -22 Q3 -28 0 -20 Z" fill="#f0a838"/>
+    <path d="M0 -22 Q-4 -30 -1 -40 Q2 -32 3 -40 Q5 -30 3 -24 Z" fill="#f0d048"/>
+  </g>
+  <rect x="-7" y="-24" width="14" height="14" rx="5" fill="#e0a878"/>
+  <circle cx="0" cy="-42" r="25" fill="#e8b282"/>
+  <path d="M-25 -44 Q-27 -66 0 -68 Q27 -66 25 -44 Q19 -58 0 -58 Q-19 -58 -25 -44 Z" fill="#2e2418"/>
+  <circle cx="-24" cy="-42" r="5" fill="#e8b282"/>
+  <path d="M-15 -22 Q-12 -2 0 4 Q12 -2 15 -22 Q8 -15 0 -16 Q-8 -15 -15 -22 Z" fill="#2e2418"/>
+  <!-- one brow slightly raised: cautious look -->
+  <path d="M-16 -52 q6 -2 11 1 M5 -50 q6 -4 11 -1" fill="none" stroke="#2e2418" stroke-width="2.8" stroke-linecap="round"/>
+  ${eyesOpen()}${cheeks()}${nose()}
+  <path d="M-6 -28 L6 -28" stroke="#7a3a2a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M-24 -54 Q0 -62 24 -54" fill="none" stroke="#6e4423" stroke-width="5" stroke-linecap="round"/>`},
+
+/* ---- JOHN THE BELOVED (ISFP) — gentle, dove of love ---- */
+"John the Beloved":{role:"venturer",bg:{discTop:'#ffe6b0',discBot:'#f0b048'},art:`
+  ${leg(-11,76,-13,104,'#3a6a8a',16)}${leg(11,76,13,104,'#2e5a7a',16)}
+  ${sandal(-23,106,'#3a2658')}${sandal(7,106,'#3a2658')}
+  <path d="M0 -6 C-26 -6 -35 12 -37 40 C-38 56 -34 72 -29 84 L29 84 C34 72 38 56 37 40 C35 12 26 -6 0 -6 Z" fill="#e2e0d6"/>
+  <path d="M0 -6 C-14 -4 -20 14 -21 42 L-21 84 L-29 84 C-34 72 -38 56 -37 40 C-35 12 -26 -6 0 -6 Z" fill="#c8c6ba" opacity="0.6"/>
+  <path d="M-29 84 L29 84" stroke="#c0a86a" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- soft blue mantle -->
+  <path d="M-24 0 Q-30 40 -24 80 L-14 78 Q-20 38 -14 -2 Z" fill="#5a92c8"/>
+  <path d="M24 0 Q30 40 24 80 L14 78 Q20 38 14 -2 Z" fill="#4a82b8"/>
+  <path d="M-24 0 Q0 18 24 0 Q14 -12 0 -12 Q-14 -12 -24 0 Z" fill="#5a92c8"/>
+  <!-- both hands gently cupped around a small dove -->
+  ${arm('M-22 12 Q-32 30 -18 42','#d8d6ca')}
+  ${arm('M22 12 Q32 30 18 42','#c8c6ba')}
+  ${hand(-16,44,'#f0c8a0')}${hand(16,44,'#e0b48c')}
+  <g transform="translate(0,38)">
+    <ellipse cx="0" cy="0" rx="12" ry="8.5" fill="#ffffff"/>
+    <path d="M-9 -2 Q-17 -9 -22 -1 Q-15 2 -9 4 Z" fill="#eef0f2"/>
+    <path d="M9 -3 L18 -7 L15 1 Z" fill="#ffffff"/>
+    <circle cx="10" cy="-3" r="3.2" fill="#ffffff"/><circle cx="11.5" cy="-4" r="1.1" fill="#2a2118"/>
+    <path d="M14 -2 L18 0" stroke="#e8a23a" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- little heart glow -->
+    <path d="M0 -16 q-5 -7 -9 -2 q-4 5 9 13 q13 -8 9 -13 q-4 -5 -9 2 z" fill="#e88a8a" opacity="0.8"/>
+  </g>
+  <rect x="-6" y="-24" width="12" height="13" rx="5" fill="#f0c8a0"/>
+  <circle cx="0" cy="-42" r="24" fill="#f7d6b0"/>
+  <!-- soft wavy youthful hair -->
+  <path d="M-24 -44 Q-28 -68 0 -70 Q28 -68 24 -44 Q22 -56 16 -60 Q18 -52 10 -57 Q10 -50 3 -56 Q2 -50 -4 -56 Q-5 -50 -11 -57 Q-10 -52 -17 -60 Q-22 -56 -24 -44 Z" fill="#6a4a2e"/>
+  <circle cx="-23" cy="-42" r="5" fill="#f7d6b0"/>
+  ${eyesKind()}
+  <path d="M-15 -50 q5 -3 10 0 M5 -50 q5 -3 10 0" fill="none" stroke="#6a4a2e" stroke-width="2.4" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <path d="M-6 -30 Q0 -25 6 -30" fill="none" stroke="#7a3a2a" stroke-width="2.6" stroke-linecap="round"/>`},
+
+/* ---- PETER (ESTP) — bold fisherman, net over shoulder ---- */
+"Peter":{role:"venturer",bg:{discTop:'#ffd498',discBot:'#e88a3a'},art:`
+  ${leg(-13,80,-15,108,'#6a4a2a',18)}${leg(13,80,15,108,'#5a3a1e',18)}
+  ${sandal(-25,110,'#3a2410')}${sandal(7,110,'#3a2410')}
+  <path d="M0 -6 C-30 -6 -40 12 -42 42 C-43 60 -39 78 -34 90 L34 90 C39 78 43 60 42 42 C40 12 30 -6 0 -6 Z" fill="#c0392b"/>
+  <path d="M0 -6 C-16 -4 -24 16 -25 46 L-25 90 L-34 90 C-39 78 -43 60 -42 42 C-40 12 -30 -6 0 -6 Z" fill="#9c2a1e" opacity="0.6"/>
+  <path d="M-34 90 L34 90" stroke="#e8c24a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-36 44 Q0 54 36 44" fill="none" stroke="#6e4423" stroke-width="7"/>
+  <!-- fishing net slung across, over back shoulder -->
+  <g opacity="0.92">
+    <path d="M16 -14 Q44 0 40 44 Q22 56 6 48" fill="#d8cdab" opacity="0.55"/>
+    <g stroke="#9c8a5a" stroke-width="1.3" fill="none">
+      <path d="M16 -14 Q44 0 40 44"/><path d="M10 -2 Q34 10 32 46"/><path d="M8 14 Q26 22 24 50"/>
+      <path d="M14 -8 Q12 18 8 46"/><path d="M28 -2 Q28 22 26 48"/><path d="M40 8 Q40 28 38 44"/>
+    </g>
+  </g>
+  <!-- back arm gripping the net -->
+  ${arm('M26 8 Q42 -2 40 -22','#a82e22')}
+  ${hand(40,-24,'#e0a878')}
+  <!-- front arm, hand open & bold -->
+  ${arm('M-26 10 Q-44 22 -40 46','#c0392b')}
+  ${hand(-40,48,'#e8b07a')}
+  <rect x="-7" y="-24" width="14" height="14" rx="5" fill="#e8b07a"/>
+  <circle cx="0" cy="-42" r="26" fill="#f0c090"/>
+  <!-- thick curly hair + full beard -->
+  <path d="M-26 -44 Q-30 -70 0 -72 Q30 -70 26 -44 Q23 -58 15 -61 Q18 -53 9 -58 Q10 -51 2 -57 Q1 -51 -6 -57 Q-7 -52 -14 -59 Q-12 -53 -20 -60 Q-24 -56 -26 -44 Z" fill="#3a2a18"/>
+  <circle cx="-25" cy="-42" r="5" fill="#f0c090"/>
+  <path d="M-19 -22 Q-24 4 -15 22 Q-7 34 0 34 Q7 34 15 22 Q24 4 19 -22 Q11 -13 0 -16 Q-11 -13 -19 -22 Z" fill="#3a2a18"/>
+  <g stroke="#2a1e10" stroke-width="1.2" opacity="0.7"><path d="M-8 -4 Q-9 14 0 26 M8 -4 Q9 14 0 26"/></g>
+  ${eyesOpen()}
+  <!-- bold raised brows -->
+  <path d="M-17 -52 q6 -5 12 -2 M5 -54 q6 -3 12 2" fill="none" stroke="#3a2a18" stroke-width="3" stroke-linecap="round"/>
+  ${cheeks()}${nose()}
+  <!-- big confident grin -->
+  <path d="M-9 -27 Q0 -19 9 -27" fill="none" stroke="#7a3a2a" stroke-width="3" stroke-linecap="round"/>`},
+
+/* ---- MIRIAM (ESFP) — dancing with a tambourine ---- */
+"Miriam":{role:"venturer",bg:{discTop:'#ffd498',discBot:'#e88a3a'},art:`
+  <!-- dancing pose: legs mid-step -->
+  ${leg(-8,74,-22,102,'#b04a7a',16)}${leg(14,74,24,98,'#9c3a66',16)}
+  <path d="M-32 104 q10 8 20 2" fill="none" stroke="#6e2a48" stroke-width="8" stroke-linecap="round"/>
+  <path d="M16 100 q10 8 20 2" fill="none" stroke="#6e2a48" stroke-width="8" stroke-linecap="round"/>
+  <!-- swirling skirt -->
+  <path d="M0 -4 C-30 -4 -42 14 -48 46 C-52 66 -44 80 -34 86 Q-10 96 4 88 Q26 96 38 82 C46 70 44 48 38 30 C32 8 24 -4 0 -4 Z" fill="#c878a0"/>
+  <path d="M0 -4 C-16 -2 -26 18 -32 48 Q-38 70 -30 84 Q-12 92 0 88 L0 -4 Z" fill="#a85e84" opacity="0.55"/>
+  <path d="M-34 86 Q4 96 38 82" fill="none" stroke="#e8c24a" stroke-width="5"/>
+  <!-- sash -->
+  <path d="M-30 38 Q4 50 36 32" fill="none" stroke="#e8c24a" stroke-width="6"/>
+  <!-- back arm raised high -->
+  ${arm('M22 6 Q40 -8 38 -30','#b46888')}
+  ${hand(38,-32,'#f0c8a0')}
+  <!-- front arm out, holding tambourine aloft -->
+  ${arm('M-22 6 Q-42 -6 -44 -28','#c878a0')}
+  ${hand(-44,-30,'#f7d9a8')}
+  <g transform="translate(-44,-34)">
+    <circle cx="0" cy="0" r="14" fill="#e8c24a" stroke="#b98a2e" stroke-width="2.6"/>
+    <circle cx="0" cy="0" r="9" fill="#f7e8c0"/>
+    <g fill="#c0392b"><circle cx="-14" cy="0" r="3.4"/><circle cx="14" cy="0" r="3.4"/><circle cx="0" cy="-14" r="3.4"/><circle cx="0" cy="14" r="3.4"/><circle cx="-10" cy="-10" r="3"/><circle cx="10" cy="10" r="3"/></g>
+    <!-- joy sparkles -->
+    <g fill="#fff" opacity="0.9"><circle cx="-20" cy="-16" r="2.4"/><circle cx="20" cy="-14" r="2"/></g>
+  </g>
+  <rect x="-6" y="-26" width="12" height="13" rx="5" fill="#f0c8a0"/>
+  <circle cx="2" cy="-44" r="24" fill="#f7d6b0"/>
+  <!-- flowing dark hair, mid-motion -->
+  <path d="M-22 -46 Q-26 -70 2 -72 Q30 -70 26 -46 Q30 -30 22 -16 Q26 -34 20 -44 Q22 -58 2 -60 Q-18 -58 -20 -44 Q-26 -30 -22 -14 Q-30 -32 -22 -46 Z" fill="#3a2418"/>
+  <circle cx="-21" cy="-44" r="5" fill="#f7d6b0"/>
+  <!-- bright happy eyes -->
+  <ellipse cx="-7" cy="-44" rx="4.2" ry="5" fill="#3a2a1a"/><ellipse cx="12" cy="-44" rx="4.2" ry="5" fill="#3a2a1a"/>
+  <circle cx="-5.5" cy="-46" r="1.5" fill="#fff"/><circle cx="13.5" cy="-46" r="1.5" fill="#fff"/>
+  <path d="M-13 -52 q5 -3 10 0 M7 -52 q5 -3 10 0" fill="none" stroke="#3a2418" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="-14" cy="-35" r="4.8" fill="#e88a8a" opacity="0.55"/><circle cx="18" cy="-35" r="4.8" fill="#e88a8a" opacity="0.55"/>
+  <path d="M2 -42 q2 4 -2 6" fill="none" stroke="#d9a877" stroke-width="2" stroke-linecap="round"/>
+  <!-- joyful open smile -->
+  <path d="M-8 -30 Q2 -20 12 -30 Q2 -26 -8 -30 Z" fill="#fff"/>
+  <path d="M-8 -30 Q2 -21 12 -30" fill="none" stroke="#7a3a2a" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- headband with a small flower -->
+  <path d="M-21 -56 Q2 -66 25 -54" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(24,-56)" fill="#f0d048"><circle cx="0" cy="-3" r="2.6"/><circle cx="3" cy="0" r="2.6"/><circle cx="-3" cy="0" r="2.6"/><circle cx="0" cy="3" r="2.6"/><circle cx="0" cy="0" r="2" fill="#c0392b"/></g>`}
+
+};
+
+/* ---------- THE 16 TYPES (bilingual) ---------- */
+const TYPES = {
+  "INTJ":{role:"steward",mascot:"Joseph",
+    name:{en:"Joseph",ko:"요셉"},
+    epithet:{en:"The Visionary Steward",ko:"멀리 보는 청지기"},
+    blurb:{en:"Like Joseph, you carry a far-seeing vision and the discipline to bring it to pass. You interpret what others miss, plan against famine and folly, and quietly steward great responsibility. Betrayal did not embitter you — it refined a wisdom that saves nations.",
+      ko:"요셉처럼, 당신은 멀리 내다보는 비전과 그것을 이루어 내는 절제력을 지녔습니다. 다른 이들이 놓치는 것을 해석하고, 기근과 어리석음에 대비해 계획하며, 큰 책임을 묵묵히 감당합니다. 배신은 당신을 모질게 만들지 못했고, 오히려 민족을 구하는 지혜로 다듬어졌습니다."},
+    scripture:{t:{en:"“You intended to harm me, but God intended it for good, to accomplish the saving of many lives.”",
+      ko:"“당신들은 나를 해하려 하였으나 하나님은 그것을 선으로 바꾸사 많은 백성의 생명을 구원하게 하시려 하셨나니”"},
+      c:{en:"Genesis 50:20",ko:"창세기 50:20"}},
+    strengths:{en:["Strategic foresight that prepares for what others cannot yet see","Steadfast integrity under pressure and injustice","Quiet competence that earns lasting trust"],
+      ko:["다른 이들이 아직 보지 못하는 것을 준비하는 전략적 통찰","압박과 불의 속에서도 흔들리지 않는 정직","오래도록 신뢰를 얻는 조용한 유능함"]},
+    growth:{en:["Letting others into the vision before it is fully formed","Allowing yourself to grieve, not only to plan","Receiving help rather than always being the steward"],
+      ko:["비전이 완성되기 전에도 다른 이들을 그 안에 들이는 것","계획만이 아니라, 자신에게 슬퍼할 여지를 허락하는 것","늘 책임지는 자가 아니라, 때로는 도움을 받는 것"]},
+    kin:{en:"Daniel",ko:"다니엘"},counter:{en:"Peter",ko:"베드로"},
+    background:{en:"Joseph was the eleventh son of Jacob, sold into slavery in Egypt by his own jealous brothers. Far from home, he rose from a servant in Potiphar's house to a prisoner, and finally to second-in-command over all Egypt. Through dreams God gave him, he foresaw a seven-year famine and stored grain to save countless lives — including the very brothers who had betrayed him.",
+      ko:"요셉은 야곱의 열한 번째 아들로, 시기하던 형들에 의해 애굽에 노예로 팔려 갔습니다. 고향에서 멀리 떠나, 보디발의 집 종에서 죄수로, 마침내 온 애굽을 다스리는 총리의 자리에까지 올랐습니다. 하나님이 주신 꿈을 통해 칠 년 기근을 미리 보고 곡식을 저장하여, 자신을 배신했던 형들을 포함해 수많은 생명을 구했습니다."},
+    faith:{en:"Joseph's faith was a long obedience in the dark. For years, nothing visibly improved, yet he kept his integrity — refusing Potiphar's wife, serving faithfully in prison, giving God the credit for every interpreted dream. When at last he faced his brothers, he did not take revenge. He saw the hand of God woven through every wound, and chose forgiveness and provision over bitterness.",
+      ko:"요셉의 믿음은 어둠 속에서 이어 간 긴 순종이었습니다. 여러 해 동안 눈에 보이는 변화는 없었지만, 그는 정직을 지켰습니다. 보디발의 아내를 거절하고, 감옥에서도 신실히 섬기며, 해석한 모든 꿈의 영광을 하나님께 돌렸습니다. 마침내 형들 앞에 섰을 때 그는 복수하지 않았습니다. 모든 상처 속에 엮인 하나님의 손길을 보았고, 원망 대신 용서와 공급을 택했습니다."},
+    legacy:{en:"Joseph preserved the family through whom the whole nation of Israel — and ultimately the Messiah — would come. His life is one of Scripture's clearest pictures that God can redeem even deep injustice for a saving purpose.",
+      ko:"요셉은 이스라엘 온 민족, 그리고 마침내 메시아가 나실 가문을 보존했습니다. 그의 생애는 하나님이 깊은 불의조차 구원의 목적으로 바꾸실 수 있음을 보여 주는 성경의 가장 분명한 그림 중 하나입니다."}},
+
+  "INTP":{role:"steward",mascot:"Solomon",
+    name:{en:"Solomon",ko:"솔로몬"},
+    epithet:{en:"The Seeker of Wisdom",ko:"지혜를 구한 자"},
+    blurb:{en:"Like Solomon, you hunger to understand — the order of things, the meaning beneath the surface, the answer to the hard question. You weigh, observe, and probe. Your gift is discernment; your wisest prayer asks not for riches but for an understanding heart.",
+      ko:"솔로몬처럼, 당신은 이해하기를 갈망합니다 — 사물의 질서, 표면 아래의 의미, 어려운 질문에 대한 답을. 당신은 헤아리고, 관찰하고, 깊이 탐구합니다. 당신의 은사는 분별이며, 가장 지혜로운 기도는 부가 아니라 듣는 마음을 구하는 기도입니다."},
+    scripture:{t:{en:"“Give your servant a discerning heart… to distinguish between right and wrong.”",
+      ko:"“듣는 마음을 종에게 주사 주의 백성을 재판하여 선악을 분별하게 하옵소서”"},
+      c:{en:"1 Kings 3:9",ko:"열왕기상 3:9"}},
+    strengths:{en:["Penetrating discernment and love of true wisdom","Curiosity that searches a matter to its root","Fairness that can weigh competing claims"],
+      ko:["꿰뚫는 분별력과 참된 지혜를 향한 사랑","사안을 그 뿌리까지 탐구하는 호기심","서로 맞서는 주장을 공정하게 헤아리는 능력"]},
+    growth:{en:["Letting knowledge lead to obedience, not only reflection","Guarding the heart, where wisdom is finally kept","Acting on what you know before the moment passes"],
+      ko:["지식이 사색에 머물지 않고 순종으로 이어지게 하는 것","지혜가 결국 지켜지는 자리인 마음을 지키는 것","때가 지나기 전에, 아는 바를 행동으로 옮기는 것"]},
+    kin:{en:"Nicodemus",ko:"니고데모"},counter:{en:"Ruth",ko:"룻"},
+    background:{en:"Solomon, son of David and Bathsheba, became king of Israel at its height. When God appeared to him in a dream and offered anything, the young king asked not for wealth or long life but for wisdom to govern God's people. God granted it — and added riches and honor besides. Solomon built the great Temple in Jerusalem and wrote much of Proverbs and Ecclesiastes.",
+      ko:"다윗과 밧세바의 아들 솔로몬은 이스라엘이 가장 번성하던 때에 왕이 되었습니다. 하나님이 꿈에 나타나 무엇이든 구하라 하셨을 때, 젊은 왕은 부나 장수가 아니라 하나님의 백성을 다스릴 지혜를 구했습니다. 하나님은 그것을 주시고, 부와 영광까지 더하셨습니다. 솔로몬은 예루살렘에 위대한 성전을 지었고, 잠언과 전도서의 많은 부분을 기록했습니다."},
+    faith:{en:"Solomon's faith began in humility — a king who knew he was 'only a little child' before a task too great for him. His early reign overflowed with God-given insight, and the Temple he built became the center of Israel's worship. Yet his later years are a sober warning: many foreign marriages and divided loyalties drew his heart away. His life shows that wisdom must be guarded by daily devotion, not merely possessed.",
+      ko:"솔로몬의 믿음은 겸손에서 시작되었습니다. 너무도 큰 임무 앞에서 자신을 '작은 아이'로 여긴 왕이었습니다. 그의 초기 통치는 하나님이 주신 통찰로 넘쳤고, 그가 지은 성전은 이스라엘 예배의 중심이 되었습니다. 그러나 그의 말년은 엄숙한 경고입니다. 많은 이방 결혼과 나뉜 충성이 그의 마음을 돌이켰습니다. 그의 생애는 지혜란 단지 소유하는 것이 아니라 매일의 헌신으로 지켜야 함을 보여 줍니다."},
+    legacy:{en:"Solomon's writings still teach the fear of the Lord as the beginning of wisdom, and his Temple stood as the dwelling place of God's presence for generations.",
+      ko:"솔로몬의 글은 여전히 여호와를 경외함이 지혜의 근본임을 가르치며, 그가 지은 성전은 여러 세대 동안 하나님의 임재가 머무는 처소로 서 있었습니다."}},
+
+  "ENTJ":{role:"steward",mascot:"Nehemiah",
+    name:{en:"Nehemiah",ko:"느헤미야"},
+    epithet:{en:"The Builder of Walls",ko:"성벽을 세운 자"},
+    blurb:{en:"Like Nehemiah, you see what is broken and organize the people to rebuild it. You set goals, marshal resources, answer opposition with prayer and resolve, and finish the work. The ruins rise into walls because you would not be moved.",
+      ko:"느헤미야처럼, 당신은 무너진 것을 보고 사람들을 모아 다시 세웁니다. 목표를 정하고, 자원을 모으며, 반대에 기도와 결단으로 맞서고, 일을 끝까지 마칩니다. 당신이 흔들리지 않기에, 폐허는 다시 성벽으로 일어섭니다."},
+    scripture:{t:{en:"“I am carrying on a great project and cannot go down.”",
+      ko:"“내가 이제 큰 역사를 하니 내려가지 못하겠노라”"},
+      c:{en:"Nehemiah 6:3",ko:"느헤미야 6:3"}},
+    strengths:{en:["Decisive leadership that turns vision into completed work","Resilience against discouragement and opposition","A gift for organizing people toward a shared task"],
+      ko:["비전을 완성된 일로 바꾸는 결단력 있는 리더십","낙심과 반대 앞에서도 꺾이지 않는 회복력","사람들을 하나의 일로 조직하는 은사"]},
+    growth:{en:["Pacing the people, who may tire before the wall is done","Tempering urgency with patience and tenderness","Remembering the work is God's before it is yours"],
+      ko:["성벽이 완성되기 전에 지칠 수 있는 사람들의 속도를 살피는 것","조급함을 인내와 따뜻함으로 누그러뜨리는 것","그 일이 당신의 것이기 전에 하나님의 것임을 기억하는 것"]},
+    kin:{en:"Deborah",ko:"드보라"},counter:{en:"Mary of Bethany",ko:"베다니의 마리아"},
+    background:{en:"Nehemiah served as cupbearer to the king of Persia when he heard that Jerusalem's walls lay in ruins. Heartbroken, he prayed and then asked the king for permission and supplies to rebuild. He returned to Jerusalem, surveyed the rubble by night, and organized the whole population to rebuild the wall — completing it in just fifty-two days despite relentless opposition.",
+      ko:"느헤미야는 페르시아 왕의 술 맡은 관원으로 섬기던 중, 예루살렘 성벽이 무너져 있다는 소식을 들었습니다. 마음이 상하여 기도한 뒤, 그는 왕에게 성벽을 다시 쌓도록 허락과 물자를 구했습니다. 예루살렘으로 돌아온 그는 밤에 무너진 곳을 살피고, 온 백성을 조직하여 성벽을 재건했습니다. 끊임없는 반대에도 불구하고 단 오십이 일 만에 완성했습니다."},
+    faith:{en:"Nehemiah's faith joined fervent prayer to practical action. He prayed before he spoke to the king, prayed when enemies mocked, and prayed when threatened — yet he also posted guards, made plans, and worked with a trowel in one hand. He refused bribes and intimidation, trusting that the God of heaven would give success. For Nehemiah, dependence on God and diligent effort were never opposites.",
+      ko:"느헤미야의 믿음은 간절한 기도와 실제적인 행동을 하나로 묶었습니다. 그는 왕에게 말하기 전에 기도했고, 원수들이 조롱할 때 기도했으며, 위협받을 때 기도했습니다. 그러면서도 파수꾼을 세우고, 계획을 짜며, 한 손에 흙손을 들고 일했습니다. 그는 뇌물과 협박을 거절하며 하늘의 하나님이 형통하게 하실 것을 신뢰했습니다. 느헤미야에게 하나님을 의지함과 부지런한 수고는 결코 반대되는 것이 아니었습니다."},
+    legacy:{en:"Nehemiah restored not only Jerusalem's walls but its worship and obedience, leading the people in renewed covenant with God. He models leadership that is both prayerful and tirelessly hands-on.",
+      ko:"느헤미야는 예루살렘의 성벽만이 아니라 그 예배와 순종을 회복시켰고, 백성을 이끌어 하나님과 새 언약을 맺게 했습니다. 그는 기도하면서도 지치지 않고 직접 손을 움직이는 리더십의 본보기입니다."}},
+
+  "ENTP":{role:"steward",mascot:"Paul",
+    name:{en:"Paul",ko:"바울"},
+    epithet:{en:"The Bold Apostle",ko:"담대한 사도"},
+    blurb:{en:"Like Paul, you are a tireless mind and a fearless voice — debating in the synagogue, reasoning in the marketplace, becoming all things to all people that some might be saved. You thrive on the new frontier and the hard argument.",
+      ko:"바울처럼, 당신은 지치지 않는 지성이며 두려움 없는 목소리입니다 — 회당에서 토론하고, 시장에서 변론하며, 몇몇이라도 구원하기 위해 모든 사람에게 모든 모습이 됩니다. 당신은 새로운 개척지와 어려운 논쟁 속에서 살아납니다."},
+    scripture:{t:{en:"“I have become all things to all people so that by all possible means I might save some.”",
+      ko:"“여러 사람에게 내가 여러 모습이 된 것은 아무쪼록 몇 사람이라도 구원하고자 함이니”"},
+      c:{en:"1 Corinthians 9:22",ko:"고린도전서 9:22"}},
+    strengths:{en:["Persuasive, quick, and adaptable in any audience","Courage to go where the gospel has not yet gone","Endless energy for the mission and its ideas"],
+      ko:["어떤 청중 앞에서도 설득력 있고 빠르며 유연함","복음이 아직 닿지 않은 곳으로 나아가는 용기","사명과 그 비전을 향한 끝없는 열정"]},
+    growth:{en:["Tending the quiet, slow work of nurture, not only pioneering","Allowing rest; even Paul wintered and waited","Bearing with weaker consciences gently"],
+      ko:["개척만이 아니라, 조용하고 더딘 양육의 일도 돌보는 것","쉼을 허락하는 것 — 바울도 겨울을 나며 기다렸습니다","연약한 양심을 가진 이들을 부드럽게 품는 것"]},
+    kin:{en:"Apollos",ko:"아볼로"},counter:{en:"Mary, mother of Jesus",ko:"예수의 어머니 마리아"},
+    background:{en:"Paul began as Saul of Tarsus, a zealous Pharisee who violently persecuted the early church. On the road to Damascus, the risen Christ met him in blinding light, and his life was utterly reversed. He became the great missionary of the early church, planting congregations across the Roman world and writing much of the New Testament from his travels and his prison cells.",
+      ko:"바울은 다소 사람 사울로 시작했습니다. 초대 교회를 격렬히 박해하던 열심 있는 바리새인이었습니다. 다메섹으로 가는 길에서 부활하신 그리스도가 눈부신 빛 가운데 그를 만나셨고, 그의 삶은 완전히 뒤집혔습니다. 그는 초대 교회의 위대한 선교사가 되어 로마 세계 곳곳에 교회를 세웠고, 여행 중에 그리고 감옥에서 신약성경의 많은 부분을 기록했습니다."},
+    faith:{en:"Paul's faith was a complete surrender of a brilliant mind and fierce will to Jesus Christ. He counted his impressive credentials as loss for the sake of knowing Christ. Through shipwrecks, beatings, imprisonments, and rejection, he pressed on, convinced that nothing could separate him from the love of God. His faith was both deeply intellectual and intensely personal — he reasoned and he wept.",
+      ko:"바울의 믿음은 명석한 지성과 강렬한 의지를 그리스도께 온전히 굴복시킨 것이었습니다. 그는 그리스도를 아는 지식을 위하여 자신의 자랑할 만한 조건들을 배설물로 여겼습니다. 파선과 매질과 투옥과 배척을 겪으면서도, 그 무엇도 하나님의 사랑에서 자신을 끊을 수 없음을 확신하며 나아갔습니다. 그의 믿음은 깊이 지성적이면서도 동시에 매우 인격적이었습니다 — 그는 변론했고, 또 눈물 흘렸습니다."},
+    legacy:{en:"Paul carried the gospel from Jerusalem toward the ends of the earth, and his letters have shaped Christian faith and doctrine for two thousand years.",
+      ko:"바울은 복음을 예루살렘에서 땅끝까지 전했고, 그의 서신들은 이천 년 동안 기독교 신앙과 교리를 형성해 왔습니다."}},
+
+  "INFJ":{role:"voice",mascot:"Samuel",
+    name:{en:"Samuel",ko:"사무엘"},
+    epithet:{en:"The Faithful Prophet",ko:"신실한 선지자"},
+    blurb:{en:"Like Samuel, you hear what others sleep through. From boyhood you have listened for the voice of God and spoken it without flattery. Principled, intuitive, and quietly weighty, you call a nation back to faithfulness.",
+      ko:"사무엘처럼, 당신은 다른 이들이 잠들어 듣지 못하는 것을 듣습니다. 어린 시절부터 당신은 하나님의 음성에 귀 기울였고, 아첨 없이 그것을 전했습니다. 원칙이 분명하고 직관적이며 조용한 무게가 있는 당신은, 한 민족을 신실함으로 다시 부릅니다."},
+    scripture:{t:{en:"“Speak, for your servant is listening.”",
+      ko:"“말씀하옵소서 주의 종이 듣겠나이다”"},
+      c:{en:"1 Samuel 3:10",ko:"사무엘상 3:10"}},
+    strengths:{en:["Spiritual sensitivity and a listening, discerning heart","Moral clarity that speaks truth to power","Lifelong, unwavering faithfulness to a calling"],
+      ko:["영적 민감함과, 듣고 분별하는 마음","권세 앞에서도 진실을 말하는 도덕적 명료함","부르심을 향한 평생 흔들리지 않는 신실함"]},
+    growth:{en:["Releasing outcomes you cannot control","Letting others carry burdens with you","Resting in grace when the people will not listen"],
+      ko:["당신이 통제할 수 없는 결과를 내려놓는 것","다른 이들이 당신과 함께 짐을 지게 하는 것","사람들이 듣지 않을 때에도 은혜 안에서 쉬는 것"]},
+    kin:{en:"Jeremiah",ko:"예레미야"},counter:{en:"Peter",ko:"베드로"},
+    background:{en:"Samuel was given to the Lord by his mother Hannah before he was born, and raised in the tabernacle by the priest Eli. As a boy he heard God call his name in the night. He grew to become Israel's last judge and a trusted prophet, the one who anointed both Saul and David as kings — bridging the age of the judges and the age of the monarchy.",
+      ko:"사무엘은 태어나기 전 어머니 한나에 의해 주님께 드려졌고, 제사장 엘리 밑에서 성막에서 자랐습니다. 어린 소년이었을 때 그는 밤중에 하나님이 자기 이름을 부르시는 음성을 들었습니다. 그는 자라서 이스라엘의 마지막 사사이자 신뢰받는 선지자가 되었고, 사울과 다윗 모두에게 기름을 부어 왕으로 세움으로써 사사 시대와 왕정 시대를 잇는 다리가 되었습니다."},
+    faith:{en:"Samuel's faith was marked by listening and obedience from his earliest years. He spoke God's word faithfully whether it was welcome or not — even delivering hard judgment to Eli, who had raised him, and later to King Saul. He was a man of constant intercession, telling Israel it would be sin for him to stop praying for them. His integrity was so complete that at the end of his life no one could accuse him of any wrong.",
+      ko:"사무엘의 믿음은 가장 어린 시절부터 듣고 순종하는 것으로 특징지어졌습니다. 그는 환영받든 아니든 하나님의 말씀을 신실히 전했습니다 — 자신을 길러 준 엘리에게도, 후에는 사울 왕에게도 어려운 심판의 말씀을 전했습니다. 그는 끊임없이 중보하는 사람이었고, 이스라엘을 위해 기도하기를 그치는 것은 자신에게 죄가 된다고 말했습니다. 그의 정직함은 너무도 온전하여, 생애 마지막에 아무도 그의 잘못을 들출 수 없었습니다."},
+    legacy:{en:"Samuel guided Israel through a fragile transition and anointed the line of David, through whom the Messiah would come. He stands as a model of a life that listens before it speaks.",
+      ko:"사무엘은 이스라엘을 연약한 전환기로 인도했고, 메시아가 나실 다윗의 혈통에 기름을 부었습니다. 그는 말하기 전에 먼저 듣는 삶의 본보기로 서 있습니다."}},
+
+  "INFP":{role:"voice",mascot:"Mary of Bethany",
+    name:{en:"Mary of Bethany",ko:"베다니의 마리아"},
+    epithet:{en:"The Devoted Heart",ko:"헌신된 마음"},
+    blurb:{en:"Like Mary of Bethany, you treasure the one thing needful. While others bustle, you sit at the Lord's feet, pour out costly perfume, and worship without counting the cost. Your devotion is deep, tender, and unhurried.",
+      ko:"베다니의 마리아처럼, 당신은 꼭 필요한 한 가지를 소중히 여깁니다. 다른 이들이 분주할 때, 당신은 주님의 발치에 앉아 값진 향유를 부으며 대가를 따지지 않고 예배합니다. 당신의 헌신은 깊고, 부드러우며, 서두르지 않습니다."},
+    scripture:{t:{en:"“Mary has chosen what is better, and it will not be taken away from her.”",
+      ko:"“마리아는 이 좋은 편을 택하였으니 빼앗기지 아니하리라”"},
+      c:{en:"Luke 10:42",ko:"누가복음 10:42"}},
+    strengths:{en:["Deep, sincere devotion and a worshipful heart","Sensitivity to the presence and worth of Christ","Loyalty that loves extravagantly and quietly"],
+      ko:["깊고 진실한 헌신과 예배하는 마음","그리스도의 임재와 그 가치를 알아보는 민감함","아낌없이, 그러나 조용히 사랑하는 신실함"]},
+    growth:{en:["Letting devotion move outward into service","Speaking your heart aloud, not only feeling it","Not withdrawing when the household grows loud"],
+      ko:["헌신이 섬김으로 흘러나가게 하는 것","마음을 느끼기만 하지 않고, 소리 내어 표현하는 것","주변이 소란해질 때 안으로 물러서지 않는 것"]},
+    kin:{en:"John the Beloved",ko:"사랑받은 제자 요한"},counter:{en:"Nehemiah",ko:"느헤미야"},
+    background:{en:"Mary of Bethany was the sister of Martha and Lazarus, and a close friend of Jesus. She appears three times in the Gospels: sitting at Jesus' feet to listen while Martha served, weeping before Him after Lazarus died, and anointing His feet with expensive perfume and wiping them with her hair shortly before His crucifixion.",
+      ko:"베다니의 마리아는 마르다와 나사로의 자매이자 예수님의 가까운 벗이었습니다. 그녀는 복음서에 세 번 등장합니다. 마르다가 섬길 때 예수님의 발치에 앉아 말씀을 들었고, 나사로가 죽은 뒤 그분 앞에서 울었으며, 십자가에 못 박히시기 얼마 전 값비싼 향유를 그분의 발에 붓고 자기 머리털로 닦았습니다."},
+    faith:{en:"Mary's faith expressed itself in wholehearted devotion and worship. She understood, perhaps more than the disciples, that being with Jesus mattered above all activity. When she anointed Him, Jesus said she had prepared Him for burial — she had grasped what was coming when others had not. Her faith was quiet but perceptive, costly but unembarrassed.",
+      ko:"마리아의 믿음은 전심을 다한 헌신과 예배로 표현되었습니다. 그녀는 어쩌면 제자들보다 더 깊이, 예수님과 함께 있는 것이 그 어떤 활동보다 중요함을 알았습니다. 그녀가 향유를 부었을 때 예수님은 그녀가 자신의 장례를 준비한 것이라 하셨습니다 — 다른 이들이 알지 못한 다가올 일을 그녀는 깨닫고 있었습니다. 그녀의 믿음은 조용했지만 통찰력 있었고, 값비쌌지만 부끄러워하지 않았습니다."},
+    legacy:{en:"Jesus promised that Mary's act of worship would be told wherever the gospel is preached. She remains the enduring picture of choosing the presence of Christ as the better portion.",
+      ko:"예수님은 복음이 전파되는 곳마다 마리아의 예배가 이야기될 것이라 약속하셨습니다. 그녀는 그리스도의 임재를 더 좋은 편으로 택하는 삶의 변치 않는 그림으로 남아 있습니다."}},
+
+  "ENFJ":{role:"voice",mascot:"Moses",
+    name:{en:"Moses",ko:"모세"},
+    epithet:{en:"The Shepherd of a Nation",ko:"한 민족의 목자"},
+    blurb:{en:"Like Moses, you carry a whole people on your heart. You feel their burdens, intercede for their sins, and lead them step by step toward a promise you may not fully see. The reluctant became the meekest of men and the mightiest of guides.",
+      ko:"모세처럼, 당신은 한 민족 전체를 마음에 품습니다. 당신은 그들의 짐을 느끼고, 그들의 죄를 위해 중보하며, 당신이 다 보지 못할 약속을 향해 한 걸음씩 그들을 인도합니다. 주저하던 자가 가장 온유한 사람이자 가장 위대한 인도자가 되었습니다."},
+    scripture:{t:{en:"“Now go; I will help you speak and will teach you what to say.”",
+      ko:"“이제 가라 내가 네 입과 함께 있어서 할 말을 가르치리라”"},
+      c:{en:"Exodus 4:12",ko:"출애굽기 4:12"}},
+    strengths:{en:["Compassionate leadership that carries the whole community","Willingness to intercede and stand in the gap","Patient guidance through long, wandering seasons"],
+      ko:["공동체 전체를 품는 긍휼의 리더십","중보하며 무너진 곳에 서기를 마다하지 않음","길고 방황하는 계절을 지나도록 인내로 인도함"]},
+    growth:{en:["Sharing the load — appoint your seventy elders","Guarding against frustration when the people complain","Trusting God's patience with you, as with them"],
+      ko:["짐을 나누는 것 — 당신의 칠십 장로를 세우십시오","백성이 불평할 때 좌절에 빠지지 않도록 지키는 것","그들에게 그러하시듯, 당신에게도 인내하시는 하나님을 신뢰하는 것"]},
+    kin:{en:"Joshua",ko:"여호수아"},counter:{en:"Thomas",ko:"도마"},
+    background:{en:"Moses was born a Hebrew under Egyptian slavery, hidden as an infant and raised in Pharaoh's palace. After fleeing to the desert for forty years as a shepherd, he met God in a burning bush and was sent to deliver Israel. He led the people out of Egypt through the parted sea, received the Law at Mount Sinai, and guided the nation for forty years in the wilderness.",
+      ko:"모세는 애굽의 노예 생활 가운데 히브리인으로 태어나, 아기 때 숨겨졌다가 바로의 궁에서 자랐습니다. 사십 년을 광야에서 목자로 도망쳐 지낸 뒤, 그는 불타는 떨기나무에서 하나님을 만났고 이스라엘을 구원하도록 보냄을 받았습니다. 그는 갈라진 바다를 건너 백성을 애굽에서 이끌어 냈고, 시내산에서 율법을 받았으며, 사십 년 동안 광야에서 민족을 인도했습니다."},
+    faith:{en:"Moses' faith grew from reluctance to intimacy. At the burning bush he protested that he could not speak; by the end he was called the friend of God, speaking with the Lord face to face. Again and again he interceded for a stubborn people, even offering his own name be blotted out rather than see them destroyed. His faith was tested by their constant complaints, and though he stumbled near the end, his life was one long act of trust.",
+      ko:"모세의 믿음은 주저함에서 친밀함으로 자라났습니다. 불타는 떨기나무 앞에서 그는 말을 잘 못한다며 사양했지만, 마지막에는 하나님과 대면하여 말하는 하나님의 벗이라 불렸습니다. 그는 거듭거듭 완고한 백성을 위해 중보했고, 그들이 멸망당하는 것을 보느니 차라리 자기 이름을 지워 달라고 구하기까지 했습니다. 그의 믿음은 끊임없는 불평으로 시험받았고, 마지막 즈음 그가 넘어지긴 했으나 그의 생애는 길게 이어진 하나의 신뢰의 행위였습니다."},
+    legacy:{en:"Moses gave Israel the Law and led them from slavery to the edge of the Promised Land. He is remembered as the meekest of men and the prophet through whom God spoke most directly.",
+      ko:"모세는 이스라엘에 율법을 주었고, 그들을 종살이에서 약속의 땅 어귀까지 인도했습니다. 그는 가장 온유한 사람이자, 하나님이 가장 직접적으로 말씀하신 선지자로 기억됩니다."}},
+
+  "ENFP":{role:"voice",mascot:"David",
+    name:{en:"David",ko:"다윗"},
+    epithet:{en:"The Wholehearted",ko:"전심을 다한 자"},
+    blurb:{en:"Like David, you are vivid, expressive, and wholehearted — a heart after God's own heart. You dance before the Lord, write psalms from valleys and mountaintops, and feel everything deeply. Your worship is unashamed.",
+      ko:"다윗처럼, 당신은 생생하고 표현이 풍부하며 전심을 다합니다 — 하나님의 마음에 합한 마음입니다. 당신은 주님 앞에서 춤추고, 골짜기와 산꼭대기에서 시편을 쓰며, 모든 것을 깊이 느낍니다. 당신의 예배는 부끄러움이 없습니다."},
+    scripture:{t:{en:"“I will praise you, Lord, with all my heart; I will tell of all your wonderful deeds.”",
+      ko:"“내가 전심으로 여호와께 감사하오며 주의 모든 기이한 일들을 전하리이다”"},
+      c:{en:"Psalm 9:1",ko:"시편 9:1"}},
+    strengths:{en:["Passionate, expressive worship and creativity","Courage rooted in remembered faithfulness of God","A heart quick to repent and return"],
+      ko:["열정적이고 표현이 풍부한 예배와 창의성","기억된 하나님의 신실하심에 뿌리내린 용기","빨리 회개하고 돌아오는 마음"]},
+    growth:{en:["Bridling impulse before it leads you astray","Following through on the ordered, unglamorous duties","Letting conviction guide feeling, not the reverse"],
+      ko:["충동이 당신을 그릇된 길로 이끌기 전에 다스리는 것","화려하지 않은, 정해진 책임을 끝까지 해내는 것","감정이 확신을 이끌지 않고, 확신이 감정을 이끌게 하는 것"]},
+    kin:{en:"Miriam",ko:"미리암"},counter:{en:"Thomas",ko:"도마"},
+    background:{en:"David was the youngest son of Jesse, a shepherd boy anointed by Samuel to be king while Saul still reigned. He killed the giant Goliath with a sling and a stone, served and was hunted by Saul, and finally became Israel's greatest king. He united the nation, brought the ark to Jerusalem, and wrote a great portion of the Psalms.",
+      ko:"다윗은 이새의 막내아들로, 사울이 아직 다스리던 때에 사무엘에게 기름 부음을 받아 왕으로 세워진 목동이었습니다. 그는 물맷돌 하나로 거인 골리앗을 쓰러뜨렸고, 사울을 섬기다가 그에게 쫓겼으며, 마침내 이스라엘의 가장 위대한 왕이 되었습니다. 그는 민족을 하나로 묶고, 언약궤를 예루살렘으로 옮겼으며, 시편의 많은 부분을 기록했습니다."},
+    faith:{en:"David's faith was passionate and unguarded. He faced Goliath certain that the battle belonged to the Lord. He danced before the ark with all his might, undignified in his joy. Yet he also sinned gravely — with Bathsheba and Uriah — and his greatness shows most clearly in his repentance: Psalm 51 is the cry of a broken heart returning to God. He felt everything, and brought all of it, the joy and the guilt, before the Lord.",
+      ko:"다윗의 믿음은 열정적이고 거리낌이 없었습니다. 그는 전쟁이 여호와께 속한 것임을 확신하며 골리앗 앞에 섰습니다. 그는 기쁨에 겨워 체면을 잊은 채 온 힘을 다해 언약궤 앞에서 춤추었습니다. 그러나 그는 또한 크게 범죄했습니다 — 밧세바와 우리아의 일로. 그리고 그의 위대함은 그의 회개에서 가장 분명히 드러납니다. 시편 51편은 하나님께 돌아오는 상한 마음의 부르짖음입니다. 그는 모든 것을 느꼈고, 그 기쁨과 죄책감 전부를 주님 앞으로 가져왔습니다."},
+    legacy:{en:"David became the measure of a faithful king and the ancestor of Jesus, the 'Son of David.' His psalms still give God's people words for every season of the soul.",
+      ko:"다윗은 신실한 왕의 기준이 되었고, '다윗의 자손'이신 예수님의 조상이 되었습니다. 그의 시편은 여전히 하나님의 백성에게 영혼의 모든 계절을 위한 언어를 줍니다."}},
+
+  "ISTJ":{role:"keeper",mascot:"Noah",
+    name:{en:"Noah",ko:"노아"},
+    epithet:{en:"The Faithful Obedient",ko:"신실하게 순종한 자"},
+    blurb:{en:"Like Noah, you do exactly what God commands — plank by plank, year after year, while the world scoffs. You are dependable, thorough, and quietly righteous. When everything drifts, you hold your course.",
+      ko:"노아처럼, 당신은 하나님이 명하신 것을 정확히 행합니다 — 널빤지 하나하나, 해마다, 세상이 비웃는 동안에도. 당신은 믿을 만하고, 철저하며, 조용히 의롭습니다. 모든 것이 떠내려갈 때에도, 당신은 당신의 길을 지킵니다."},
+    scripture:{t:{en:"“Noah did everything just as God commanded him.”",
+      ko:"“노아가 그와 같이 하되 하나님이 자기에게 명하신 대로 다 준행하였더라”"},
+      c:{en:"Genesis 6:22",ko:"창세기 6:22"}},
+    strengths:{en:["Unwavering obedience in the long, unseen work","Diligence and thoroughness down to the last detail","Steadiness that holds firm against the surrounding tide"],
+      ko:["길고 드러나지 않는 일에서도 흔들리지 않는 순종","마지막 세부까지 이르는 부지런함과 철저함","주변의 흐름에 맞서 굳게 서는 한결같음"]},
+    growth:{en:["Speaking your faith outward, not only living it","Allowing joy and celebration after the labor","Extending patience to those slower to obey"],
+      ko:["믿음을 살아 낼 뿐 아니라, 밖으로 전하는 것","수고 후에 기쁨과 축하를 자신에게 허락하는 것","순종이 더딘 이들에게 인내를 베푸는 것"]},
+    kin:{en:"Joseph the carpenter",ko:"목수 요셉"},counter:{en:"Paul",ko:"바울"},
+    background:{en:"Noah lived in a generation so corrupt that God resolved to cleanse the earth with a flood. Noah alone was found righteous, and God instructed him to build an enormous ark to preserve his family and the animals. For decades he built it on dry land, then entered with his household as the rains came and the waters covered the earth.",
+      ko:"노아는 너무도 부패하여 하나님이 홍수로 땅을 씻기로 작정하신 세대에 살았습니다. 오직 노아만이 의롭다 여김을 받았고, 하나님은 그에게 가족과 동물들을 보존할 거대한 방주를 지으라 명하셨습니다. 수십 년 동안 그는 마른 땅 위에 방주를 지었고, 비가 내리고 물이 땅을 덮자 가족과 함께 방주에 들어갔습니다."},
+    faith:{en:"Noah's faith was demonstrated by sustained obedience without visible evidence. Scripture says he was warned about things not yet seen, and in holy fear he built the ark. He preached righteousness to a world that would not listen, and kept working through years of ridicule. He did not need to understand the whole plan — he simply did everything God commanded, exactly and completely.",
+      ko:"노아의 믿음은 눈에 보이는 증거 없이 이어 간 순종으로 증명되었습니다. 성경은 그가 아직 보이지 않는 일에 대해 경고받았고, 경건한 두려움으로 방주를 지었다고 말합니다. 그는 듣지 않으려는 세상을 향해 의를 전파했고, 여러 해의 조롱을 견디며 일을 계속했습니다. 그는 모든 계획을 다 이해할 필요가 없었습니다 — 그저 하나님이 명하신 모든 것을, 정확히 그리고 온전히 행했습니다."},
+    legacy:{en:"Through Noah's obedience the human race and the animal kingdom were preserved. God set the rainbow as a covenant sign, and Noah stands in Hebrews 11 as a hero of faith who acted on what he could not yet see.",
+      ko:"노아의 순종을 통해 인류와 동물의 세계가 보존되었습니다. 하나님은 무지개를 언약의 표징으로 두셨고, 노아는 히브리서 11장에서 아직 보지 못한 것을 따라 행한 믿음의 영웅으로 서 있습니다."}},
+
+  "ISFJ":{role:"keeper",mascot:"Ruth",
+    name:{en:"Ruth",ko:"룻"},
+    epithet:{en:"The Loyal Companion",ko:"신실한 동행자"},
+    blurb:{en:"Like Ruth, you are quietly, fiercely loyal. You bind yourself to those you love and to their God, and serve in the unseen places. Your faithfulness is humble, practical, and weaves you into a story far larger than yourself.",
+      ko:"룻처럼, 당신은 조용하지만 굳세게 신실합니다. 당신은 사랑하는 이들과 그들의 하나님께 자신을 매며, 보이지 않는 자리에서 섬깁니다. 당신의 신실함은 겸손하고 실제적이며, 당신을 자신보다 훨씬 큰 이야기 속으로 엮어 넣습니다."},
+    scripture:{t:{en:"“Where you go I will go… your people will be my people and your God my God.”",
+      ko:"“어머니께서 가시는 곳에 나도 가고… 어머니의 백성이 나의 백성이 되고 어머니의 하나님이 나의 하나님이 되시리니”"},
+      c:{en:"Ruth 1:16",ko:"룻기 1:16"}},
+    strengths:{en:["Steadfast loyalty and covenant faithfulness","Humble, practical service in hidden places","A gentle strength that endures hardship"],
+      ko:["흔들리지 않는 충성과 언약적 신실함","드러나지 않는 곳에서의 겸손하고 실제적인 섬김","고난을 견디는 부드러운 강함"]},
+    growth:{en:["Believing your quiet faithfulness truly matters","Voicing your own needs, not only meeting others'","Stepping forward when the moment asks for boldness"],
+      ko:["당신의 조용한 신실함이 참으로 중요함을 믿는 것","다른 이의 필요만이 아니라, 자신의 필요도 말하는 것","담대함이 필요한 순간에 앞으로 나서는 것"]},
+    kin:{en:"Mary, mother of Jesus",ko:"예수의 어머니 마리아"},counter:{en:"Solomon",ko:"솔로몬"},
+    background:{en:"Ruth was a Moabite woman who married into an Israelite family living in her land. When her husband, his brother, and their father all died, she faced a choice: return to her own people, or follow her widowed mother-in-law Naomi back to Bethlehem. Ruth chose Naomi — and Naomi's God. In Bethlehem she gleaned in the fields to feed them both and was eventually redeemed in marriage by the kind landowner Boaz.",
+      ko:"룻은 자기 땅에 살던 한 이스라엘 가정에 시집온 모압 여인이었습니다. 남편과 그의 형제와 그들의 아버지가 모두 죽었을 때, 그녀는 선택 앞에 섰습니다. 자기 백성에게 돌아갈 것인가, 아니면 과부가 된 시어머니 나오미를 따라 베들레헴으로 갈 것인가. 룻은 나오미를 — 그리고 나오미의 하나님을 — 택했습니다. 베들레헴에서 그녀는 두 사람을 먹이려 밭에서 이삭을 주웠고, 마침내 친절한 밭 주인 보아스에 의해 혼인으로 구속받았습니다."},
+    faith:{en:"Ruth's faith was a quiet, decisive turning. With no possessions and no guarantee, she left everything familiar to cling to Naomi and to the Lord. Her faith showed itself not in dramatic words but in daily, humble labor — gleaning leftover grain, caring for an embittered older woman, trusting Boaz and Naomi's guidance. She is a portrait of covenant loyalty lived out in ordinary days.",
+      ko:"룻의 믿음은 조용하고도 단호한 돌이킴이었습니다. 가진 것도, 보장도 없이 그녀는 익숙한 모든 것을 떠나 나오미와 주님께 매달렸습니다. 그녀의 믿음은 극적인 말이 아니라 매일의 겸손한 수고로 드러났습니다 — 남은 곡식을 줍고, 마음이 상한 노인을 돌보며, 보아스와 나오미의 인도를 신뢰하는 것으로. 그녀는 평범한 날들 속에서 살아 낸 언약적 신실함의 그림입니다."},
+    legacy:{en:"Ruth became the great-grandmother of King David, and so an ancestor of Jesus — a foreign widow woven by grace into the lineage of the Messiah.",
+      ko:"룻은 다윗 왕의 증조모가 되었고, 그리하여 예수님의 조상이 되었습니다 — 은혜로 메시아의 족보 안에 엮여 들어간 한 이방인 과부입니다."}},
+
+  "ESTJ":{role:"keeper",mascot:"Joshua",
+    name:{en:"Joshua",ko:"여호수아"},
+    epithet:{en:"The Resolute Commander",ko:"단호한 지휘관"},
+    blurb:{en:"Like Joshua, you lead with order, courage, and unbending resolve. You take the ground God assigns, organize the tribes, and refuse to waver. Your house is settled: as for you, you will serve the Lord.",
+      ko:"여호수아처럼, 당신은 질서와 용기와 굽히지 않는 결단으로 이끕니다. 당신은 하나님이 정하신 땅을 취하고, 지파들을 조직하며, 흔들리기를 거부합니다. 당신의 집은 정해져 있습니다 — 당신은 여호와를 섬길 것입니다."},
+    scripture:{t:{en:"“As for me and my household, we will serve the Lord.”",
+      ko:"“오직 나와 내 집은 여호와를 섬기겠노라”"},
+      c:{en:"Joshua 24:15",ko:"여호수아 24:15"}},
+    strengths:{en:["Courageous, decisive leadership under pressure","Strong follow-through that completes the assignment","Clear conviction that steadies those around you"],
+      ko:["압박 속에서도 용기 있고 결단력 있는 리더십","맡은 일을 끝까지 완수하는 강한 실행력","주변 사람들을 안정시키는 분명한 확신"]},
+    growth:{en:["Listening for counsel before you advance","Softening firmness with mercy and patience","Trusting God's timing when the walls have not yet fallen"],
+      ko:["나아가기 전에 다른 이의 조언에 귀 기울이는 것","단호함을 긍휼과 인내로 누그러뜨리는 것","성벽이 아직 무너지지 않았을 때에도 하나님의 때를 신뢰하는 것"]},
+    kin:{en:"Nehemiah",ko:"느헤미야"},counter:{en:"Mary of Bethany",ko:"베다니의 마리아"},
+    background:{en:"Joshua was Moses' assistant and one of only two spies who trusted God enough to urge Israel to enter the Promised Land. After Moses' death, God appointed Joshua to lead the nation across the Jordan and into Canaan. He led the people in the conquest of the land, including the famous fall of Jericho, and divided the territory among the tribes.",
+      ko:"여호수아는 모세의 수종자였고, 이스라엘에게 약속의 땅으로 들어가라고 권할 만큼 하나님을 신뢰한 단 두 명의 정탐꾼 중 하나였습니다. 모세가 죽은 뒤, 하나님은 여호수아를 세워 민족을 이끌고 요단강을 건너 가나안으로 들어가게 하셨습니다. 그는 백성을 이끌어 그 땅을 정복했고, 그 가운데 유명한 여리고 성의 무너짐이 있었으며, 그 영토를 지파들에게 나누어 주었습니다."},
+    faith:{en:"Joshua's faith was steady courage anchored in God's promises. God told him repeatedly to be strong and courageous, and to meditate on the Law day and night — and Joshua obeyed. He marched around Jericho because God said to, however strange it seemed. At the end of his life he gathered the nation and called them to choose whom they would serve, declaring his own household's unwavering commitment.",
+      ko:"여호수아의 믿음은 하나님의 약속에 닻을 내린 한결같은 용기였습니다. 하나님은 그에게 거듭 강하고 담대하라고, 율법을 주야로 묵상하라고 말씀하셨고 — 여호수아는 순종했습니다. 그는 아무리 이상해 보여도 하나님이 말씀하셨기에 여리고 성을 돌았습니다. 생애 마지막에 그는 민족을 모아 누구를 섬길지 택하라 하며, 자기 집의 흔들리지 않는 헌신을 선포했습니다."},
+    legacy:{en:"Joshua brought Israel into the land God had promised, and his farewell challenge still calls God's people to decisive, wholehearted commitment.",
+      ko:"여호수아는 이스라엘을 하나님이 약속하신 땅으로 들였고, 그의 고별의 도전은 여전히 하나님의 백성에게 단호하고 전심을 다한 헌신을 촉구합니다."}},
+
+  "ESFJ":{role:"keeper",mascot:"Martha",
+    name:{en:"Martha",ko:"마르다"},
+    epithet:{en:"The Devoted Servant",ko:"헌신된 일꾼"},
+    blurb:{en:"Like Martha, you serve with your hands and your whole heart. You open your home, prepare the table, and care for the practical needs of everyone present. Jesus loves you — even as He gently teaches you to be still.",
+      ko:"마르다처럼, 당신은 손과 온 마음으로 섬깁니다. 당신은 집을 열고, 상을 차리며, 그곳에 있는 모든 이의 실제적인 필요를 돌봅니다. 예수님은 당신을 사랑하십니다 — 잠잠히 있는 법을 부드럽게 가르치시면서도."},
+    scripture:{t:{en:"“Martha, Martha… you are worried and upset about many things, but few things are needed.”",
+      ko:"“마르다야 마르다야 네가 많은 일로 염려하고 근심하나 몇 가지만 하든지 한 가지만이라도 족하니라”"},
+      c:{en:"Luke 10:41-42",ko:"누가복음 10:41-42"}},
+    strengths:{en:["Generous hospitality and tireless practical care","Attentiveness to the needs of the whole household","Loyalty that shows love through faithful service"],
+      ko:["넉넉한 환대와 지치지 않는 실제적인 돌봄","온 집안의 필요를 살피는 세심함","신실한 섬김으로 사랑을 보이는 충성"]},
+    growth:{en:["Sitting still to receive, not only to give","Releasing worry over what you cannot control","Choosing the one needful thing before the many tasks"],
+      ko:["주기만 하지 않고, 잠잠히 앉아 받는 것","당신이 통제할 수 없는 일에 대한 염려를 내려놓는 것","많은 일보다 먼저, 꼭 필요한 한 가지를 택하는 것"]},
+    kin:{en:"Dorcas",ko:"도르가"},counter:{en:"Paul",ko:"바울"},
+    background:{en:"Martha lived in Bethany with her sister Mary and brother Lazarus, and often hosted Jesus in her home. She is best known for the day she busied herself with much serving while Mary sat listening — and asked Jesus to send her sister to help. Later, when Lazarus died, it was Martha who ran to meet Jesus on the road.",
+      ko:"마르다는 자매 마리아, 형제 나사로와 함께 베다니에 살았고, 자주 예수님을 자기 집에 모셨습니다. 그녀는 마리아가 앉아 말씀을 들을 때 많은 섬김으로 분주하던 날, 예수님께 자매를 보내 돕게 해 달라고 청한 일로 가장 잘 알려져 있습니다. 후에 나사로가 죽었을 때, 길로 달려 나가 예수님을 맞이한 이도 마르다였습니다."},
+    faith:{en:"Martha's faith was active, practical, and — though she is often remembered for her distraction — genuinely strong. When Lazarus died, she made one of the great confessions in the Gospels, telling Jesus she believed He was the Messiah, the Son of God. Her love expressed itself through hospitality and labor. Jesus' gentle correction was not a rejection of her service but an invitation to let devotion, not anxiety, be its root.",
+      ko:"마르다의 믿음은 활동적이고 실제적이었으며 — 비록 그녀가 분주함으로 자주 기억되지만 — 참으로 강했습니다. 나사로가 죽었을 때 그녀는 복음서의 위대한 고백 중 하나를 했습니다. 예수님이 하나님의 아들 그리스도이심을 믿는다고 말한 것입니다. 그녀의 사랑은 환대와 수고로 표현되었습니다. 예수님의 부드러운 바로잡으심은 그녀의 섬김을 거부하신 것이 아니라, 염려가 아닌 헌신이 그 섬김의 뿌리가 되게 하라는 초대였습니다."},
+    legacy:{en:"Martha's confession of faith stands alongside Peter's, and her life reminds the church that hospitality and service are real ministry — best offered from a settled, unhurried heart.",
+      ko:"마르다의 신앙 고백은 베드로의 고백과 나란히 서며, 그녀의 생애는 환대와 섬김이 참된 사역임을 — 그리고 그것이 안정되고 서두르지 않는 마음에서 드려질 때 가장 아름다움을 — 교회에 일깨워 줍니다."}},
+
+  "ISTP":{role:"venturer",mascot:"Gideon",
+    name:{en:"Gideon",ko:"기드온"},
+    epithet:{en:"The Reluctant Warrior",ko:"주저하던 용사"},
+    blurb:{en:"Like Gideon, you are practical, cautious, and quietly capable. You test the ground before you move. Yet when God reduces your army to three hundred, you discover that competence surrendered to God becomes unlikely victory.",
+      ko:"기드온처럼, 당신은 실제적이고 신중하며 조용히 유능합니다. 당신은 움직이기 전에 땅을 시험합니다. 그러나 하나님이 당신의 군대를 삼백 명으로 줄이실 때, 하나님께 드려진 유능함이 뜻밖의 승리가 됨을 당신은 발견합니다."},
+    scripture:{t:{en:"“Go in the strength you have… Am I not sending you?”",
+      ko:"“너는 가서 이스라엘을 구원하라 내가 너를 보낸 것이 아니냐”"},
+      c:{en:"Judges 6:14",ko:"사사기 6:14"}},
+    strengths:{en:["Practical problem-solving and a level head","Caution that tests before it commits","Quiet courage that acts once it is sure"],
+      ko:["실제적인 문제 해결력과 침착한 판단","뛰어들기 전에 먼저 시험하는 신중함","확신이 서면 행동하는 조용한 용기"]},
+    growth:{en:["Trusting God before every fleece is laid","Stepping out while the doubt is still present","Letting God's strength, not the numbers, decide"],
+      ko:["모든 양털을 펴 보기 전에 하나님을 신뢰하는 것","의심이 아직 남아 있을 때에도 발을 내딛는 것","숫자가 아니라 하나님의 능력이 결정하게 하는 것"]},
+    kin:{en:"Barak",ko:"바락"},counter:{en:"Samuel",ko:"사무엘"},
+    background:{en:"Gideon lived when Israel was oppressed by the Midianites, and was threshing wheat in secret to hide it when the angel of the Lord called him a 'mighty warrior.' Hesitant and full of doubt, Gideon asked for sign after sign. God then reduced his army from thirty-two thousand to just three hundred, so that the victory could only be credited to God — and with torches and trumpets, that small band routed the enemy.",
+      ko:"기드온은 이스라엘이 미디안에게 압제받던 때에 살았고, 곡식을 숨기려 몰래 밀을 타작하던 중 여호와의 사자가 그를 '큰 용사'라 불렀습니다. 망설이며 의심으로 가득했던 기드온은 표징을 거듭 구했습니다. 그러자 하나님은 그의 군대를 삼만 이천 명에서 단 삼백 명으로 줄이셨으니, 그 승리가 오직 하나님께만 돌려질 수 있게 하심이었습니다 — 횃불과 나팔로 그 작은 무리가 적을 무찔렀습니다."},
+    faith:{en:"Gideon's faith was real but cautious — it grew. He famously laid out a wool fleece twice, asking God to confirm the call. God patiently met him in his weakness rather than rejecting him for it. When God stripped his army down to a fraction, Gideon obeyed anyway. His story shows that God can use a doubting, careful person, and that faith often matures one tested step at a time.",
+      ko:"기드온의 믿음은 참되었지만 신중했으며 — 자라났습니다. 그는 잘 알려진 대로 양털을 두 번 펴 놓고 하나님께 부르심을 확증해 달라고 구했습니다. 하나님은 그의 연약함을 책망하지 않으시고, 그 연약함 가운데서 인내로 그를 만나 주셨습니다. 하나님이 그의 군대를 극히 적은 수로 줄이셨을 때, 기드온은 그래도 순종했습니다. 그의 이야기는 하나님이 의심 많고 조심스러운 사람도 쓰실 수 있음을, 그리고 믿음은 흔히 시험받는 한 걸음씩 자라 감을 보여 줍니다."},
+    legacy:{en:"Gideon delivered Israel and brought peace to the land for forty years. He is listed in Hebrews 11 among the heroes of faith — proof that God meets hesitant people and makes them brave.",
+      ko:"기드온은 이스라엘을 구원했고 사십 년 동안 그 땅에 평화를 가져왔습니다. 그는 히브리서 11장에서 믿음의 영웅들 가운데 이름이 올라 있습니다 — 하나님이 주저하는 사람을 만나 담대하게 하심의 증거입니다."}},
+
+  "ISFP":{role:"venturer",mascot:"John the Beloved",
+    name:{en:"John the Beloved",ko:"사랑받은 제자 요한"},
+    epithet:{en:"The Beloved Disciple",ko:"주님이 사랑하신 제자"},
+    blurb:{en:"Like John, you love quietly and closely. You lean near to Jesus, stay at the cross when others flee, and care tenderly for those entrusted to you. Your whole message distills to one unhurried word: love one another.",
+      ko:"요한처럼, 당신은 조용하고 가깝게 사랑합니다. 당신은 예수님께 가까이 기대고, 다른 이들이 도망할 때 십자가 곁에 머물며, 당신에게 맡겨진 이들을 부드럽게 돌봅니다. 당신의 모든 메시지는 서두르지 않는 한마디로 모아집니다 — 서로 사랑하라."},
+    scripture:{t:{en:"“Dear children, let us love not with words… but with actions and in truth.”",
+      ko:"“자녀들아 우리가 말과 혀로만 사랑하지 말고 행함과 진실함으로 하자”"},
+      c:{en:"1 John 3:18",ko:"요한일서 3:18"}},
+    strengths:{en:["Tender, faithful love that stays to the end","Closeness to Christ and quiet spiritual depth","Gentleness that comforts and steadies others"],
+      ko:["끝까지 머무는 부드럽고 신실한 사랑","그리스도와의 가까움과 조용한 영적 깊이","다른 이를 위로하고 안정시키는 온유함"]},
+    growth:{en:["Letting love be spoken as well as felt","Standing firm when conviction must be voiced","Not retreating inward when the world grows harsh"],
+      ko:["사랑을 느낄 뿐 아니라, 말로도 표현하는 것","확신을 말해야 할 때 굳게 서는 것","세상이 거칠어질 때 안으로 물러서지 않는 것"]},
+    kin:{en:"Mary of Bethany",ko:"베다니의 마리아"},counter:{en:"Nehemiah",ko:"느헤미야"},
+    background:{en:"John was a Galilean fisherman, called with his brother James to follow Jesus. He became one of the inner three disciples and is described as 'the disciple whom Jesus loved.' He leaned close to Jesus at the Last Supper, was the only disciple recorded at the foot of the cross, and was entrusted there with the care of Jesus' mother. He later wrote the Gospel of John, three letters, and Revelation.",
+      ko:"요한은 갈릴리의 어부로, 형제 야고보와 함께 예수님을 따르도록 부름받았습니다. 그는 가까운 세 제자 중 하나가 되었고 '예수께서 사랑하시는 제자'로 불립니다. 그는 마지막 만찬에서 예수님께 가까이 기댔고, 십자가 아래 기록된 유일한 제자였으며, 그곳에서 예수님의 어머니를 돌볼 책임을 맡았습니다. 그는 후에 요한복음과 세 편의 서신, 그리고 요한계시록을 기록했습니다."},
+    faith:{en:"John's faith deepened from the fiery young 'son of thunder' — who once wanted to call down fire on a village — into the apostle of love. He grasped the heart of the gospel: that God is love, and that those who know God will love one another. His faith was contemplative and devoted, marked by nearness to Jesus and a long, faithful old age spent urging the church to simple, active love.",
+      ko:"요한의 믿음은 한때 한 마을에 불을 내려 달라 청했던 불같은 젊은 '우레의 아들'에서, 사랑의 사도로 깊어졌습니다. 그는 복음의 핵심을 붙들었습니다 — 하나님은 사랑이시며, 하나님을 아는 자는 서로 사랑하리라는 것을. 그의 믿음은 사색적이고 헌신적이었으며, 예수님과의 가까움과, 교회에 단순하고 행동하는 사랑을 권하며 보낸 길고 신실한 노년으로 특징지어집니다."},
+    legacy:{en:"John's writings give the church some of its most treasured words about the love of God. He outlived the other apostles, a faithful witness to the very end.",
+      ko:"요한의 글은 교회에 하나님의 사랑에 관한 가장 귀한 말씀들을 줍니다. 그는 다른 사도들보다 오래 살았고, 끝까지 신실한 증인이었습니다."}},
+
+  "ESTP":{role:"venturer",mascot:"Peter",
+    name:{en:"Peter",ko:"베드로"},
+    epithet:{en:"The Bold Fisherman",ko:"담대한 어부"},
+    blurb:{en:"Like Peter, you are impulsive, courageous, and gloriously alive. You step out of the boat, speak before you weigh the words, fail boldly and are restored boldly. The same fire that denied becomes the fire that feeds the flock.",
+      ko:"베드로처럼, 당신은 즉흥적이고 용감하며 눈부시게 생동합니다. 당신은 배에서 내려서고, 말을 재기 전에 먼저 말하며, 담대히 실패하고 담대히 회복됩니다. 부인하던 그 불이, 양 떼를 먹이는 그 불이 됩니다."},
+    scripture:{t:{en:"“Lord, if it's you, tell me to come to you on the water.”",
+      ko:"“주여 만일 주님이시거든 나를 명하사 물 위로 오라 하소서”"},
+      c:{en:"Matthew 14:28",ko:"마태복음 14:28"}},
+    strengths:{en:["Bold, ready courage that acts in the moment","Honest passion that holds nothing back","A heart that loves Christ openly and returns quickly"],
+      ko:["그 순간에 행동하는, 담대하고 준비된 용기","아무것도 감추지 않는 정직한 열정","그리스도를 드러내어 사랑하고 빨리 돌아오는 마음"]},
+    growth:{en:["Pausing to weigh words before they leap out","Steadiness when the wind and waves rise","Letting restored grace, not past failure, define you"],
+      ko:["말이 튀어나오기 전에 잠시 멈추어 헤아리는 것","바람과 물결이 일 때에도 흔들리지 않는 것","지난 실패가 아니라, 회복된 은혜가 당신을 규정하게 하는 것"]},
+    kin:{en:"James and John",ko:"야고보와 요한"},counter:{en:"Samuel",ko:"사무엘"},
+    background:{en:"Peter was a fisherman from Galilee whom Jesus called to become a 'fisher of men.' Outspoken and impulsive, he was always first to speak and act among the disciples. He walked on water and then sank, confessed Jesus as the Christ, and swore loyalty — yet denied Jesus three times on the night of the trial. After the resurrection, Jesus restored him by the lakeside, and Peter became a pillar of the early church.",
+      ko:"베드로는 갈릴리의 어부였고, 예수님은 그를 불러 '사람을 낚는 어부'가 되게 하셨습니다. 거침없고 즉흥적이었던 그는 제자들 가운데 늘 먼저 말하고 먼저 행동했습니다. 그는 물 위를 걷다가 빠졌고, 예수님을 그리스도로 고백했으며, 충성을 맹세했으나 — 재판의 밤에 예수님을 세 번 부인했습니다. 부활 후, 예수님은 호숫가에서 그를 회복시키셨고, 베드로는 초대 교회의 기둥이 되었습니다."},
+    faith:{en:"Peter's faith was passionate, impulsive, and gloriously honest. He dared to step out of the boat — and began to sink, learning to fix his eyes on Jesus. His failure in denying Christ broke him, but Jesus' threefold restoration ('Do you love me? Feed my sheep') remade him. At Pentecost the same man who had cowered preached boldly to thousands. His faith shows that Christ builds His church on restored, forgiven people.",
+      ko:"베드로의 믿음은 열정적이고 즉흥적이며 눈부시게 정직했습니다. 그는 감히 배에서 내려섰고 — 빠지기 시작하며, 예수님께 시선을 고정하는 법을 배웠습니다. 그리스도를 부인한 실패는 그를 무너뜨렸지만, 예수님의 세 번에 걸친 회복('네가 나를 사랑하느냐? 내 양을 먹이라')이 그를 다시 빚으셨습니다. 오순절에, 한때 움츠러들었던 바로 그 사람이 수천 명에게 담대히 전파했습니다. 그의 믿음은 그리스도께서 회복되고 용서받은 사람들 위에 그분의 교회를 세우심을 보여 줍니다."},
+    legacy:{en:"Peter preached the first great sermon of the church, opened the gospel to the Gentiles, and wrote two letters of encouragement to suffering Christians — a steadying voice forged from his own restoration.",
+      ko:"베드로는 교회의 첫 위대한 설교를 전했고, 이방인에게 복음의 문을 열었으며, 고난받는 그리스도인들에게 두 편의 격려의 서신을 썼습니다 — 자신의 회복에서 빚어진, 안정시키는 음성입니다."}},
+
+  "ESFP":{role:"venturer",mascot:"Miriam",
+    name:{en:"Miriam",ko:"미리암"},
+    epithet:{en:"The Joyful Worshiper",ko:"기쁨으로 예배하는 자"},
+    blurb:{en:"Like Miriam, you turn deliverance into a song. You take up the tambourine at the water's edge and lead the people in dancing. Warm, present, and expressive, you help a whole community feel and celebrate God's goodness.",
+      ko:"미리암처럼, 당신은 구원을 노래로 바꿉니다. 당신은 물가에서 소고를 잡고 백성을 이끌어 춤추게 합니다. 따뜻하고, 그 자리에 온전히 있으며, 표현이 풍부한 당신은, 온 공동체가 하나님의 선하심을 느끼고 기뻐하도록 돕습니다."},
+    scripture:{t:{en:"“Sing to the Lord, for he is highly exalted.”",
+      ko:"“너희는 여호와를 찬송하라 그는 높고 영화로우심이요”"},
+      c:{en:"Exodus 15:21",ko:"출애굽기 15:21"}},
+    strengths:{en:["Contagious joy that lifts the whole community","Gift for celebration, song, and shared gladness","Warmth and presence that draws people together"],
+      ko:["온 공동체를 들어 올리는, 번지는 기쁨","축하와 노래, 함께 누리는 즐거움을 위한 은사","사람들을 하나로 모으는 따뜻함과 함께함"]},
+    growth:{en:["Guarding the heart against rivalry and pride","Pairing celebration with quiet humility","Honoring the leadership God places over you"],
+      ko:["시기와 교만으로부터 마음을 지키는 것","축하를 조용한 겸손과 함께 짝짓는 것","하나님이 당신 위에 두신 리더십을 존중하는 것"]},
+    kin:{en:"David",ko:"다윗"},counter:{en:"Solomon",ko:"솔로몬"},
+    background:{en:"Miriam was the older sister of Moses and Aaron. As a girl she watched over the infant Moses in his basket on the Nile and cleverly arranged for their own mother to nurse him. Decades later, after Israel crossed the Red Sea, Miriam — called a prophetess — led the women with tambourines and dancing in a song of triumph. She was one of the three leaders God gave to bring Israel out of Egypt.",
+      ko:"미리암은 모세와 아론의 누나였습니다. 소녀였을 때 그녀는 나일강의 갈대 상자에 담긴 아기 모세를 지켜보았고, 슬기롭게도 자기들의 어머니가 그를 젖 먹이도록 주선했습니다. 수십 년 후, 이스라엘이 홍해를 건넌 뒤 — 여선지자라 불린 — 미리암은 소고를 들고 춤추며 여인들을 이끌어 승리의 노래를 불렀습니다. 그녀는 하나님이 이스라엘을 애굽에서 이끌어 내시려 세우신 세 지도자 중 하나였습니다."},
+    faith:{en:"Miriam's faith was expressive and communal. She gave Israel a way to celebrate salvation — turning the crossing of the sea into worship that the whole nation could join. Her story also carries a sober chapter: when she and Aaron challenged Moses' unique authority, she was disciplined, and Moses interceded for her healing. Her life holds together genuine, joyful faith and the lifelong call to humility.",
+      ko:"미리암의 믿음은 표현이 풍부하고 공동체적이었습니다. 그녀는 이스라엘에게 구원을 기뻐할 길을 주었습니다 — 바다를 건넌 일을 온 민족이 함께할 수 있는 예배로 바꾼 것입니다. 그녀의 이야기에는 엄숙한 한 장도 담겨 있습니다. 그녀와 아론이 모세의 고유한 권위에 도전했을 때 그녀는 징계를 받았고, 모세가 그녀의 치유를 위해 중보했습니다. 그녀의 생애는 진실하고 기쁨에 찬 믿음과, 평생에 걸친 겸손의 부르심을 함께 붙듭니다."},
+    legacy:{en:"Miriam is remembered as a prophetess and one of Israel's deliverance-era leaders; the prophet Micah names her among those God sent to lead His people out of Egypt.",
+      ko:"미리암은 여선지자이자 이스라엘 출애굽 시대의 지도자 중 하나로 기억됩니다. 선지자 미가는 하나님이 그분의 백성을 애굽에서 이끌어 내도록 보내신 이들 가운데 그녀의 이름을 부릅니다."}}
+};
+/* ---------- ROLE GROUPS ---------- */
+const ROLES = {
+  steward:{name:{en:"The Stewards",ko:"청지기들"},axis:{en:"Intuitive · Thinking",ko:"직관 · 사고"},
+    desc:{en:"Visionary planners and leaders who build, reason, and steward great responsibility.",
+      ko:"세우고, 헤아리며, 큰 책임을 맡는 비전 있는 계획가이자 지도자들."},
+    members:["INTJ","INTP","ENTJ","ENTP"]},
+  voice:{name:{en:"The Voices",ko:"부르는 자들"},axis:{en:"Intuitive · Feeling",ko:"직관 · 감정"},
+    desc:{en:"Tender, principled hearts who intercede, worship, and call others toward God.",
+      ko:"중보하고, 예배하며, 다른 이들을 하나님께로 부르는 부드럽고 원칙 있는 마음들."},
+    members:["INFJ","INFP","ENFJ","ENFP"]},
+  keeper:{name:{en:"The Keepers",ko:"지키는 자들"},axis:{en:"Sensing · Judging",ko:"감각 · 판단"},
+    desc:{en:"Faithful, dependable servants who obey, endure, and hold the community steady.",
+      ko:"순종하고, 견디며, 공동체를 든든히 붙드는 신실하고 믿음직한 일꾼들."},
+    members:["ISTJ","ISFJ","ESTJ","ESFJ"]},
+  venturer:{name:{en:"The Venturers",ko:"나아가는 자들"},axis:{en:"Sensing · Perceiving",ko:"감각 · 인식"},
+    desc:{en:"Bold, practical doers who step out, act in the moment, and trust God on the move.",
+      ko:"발을 내딛고, 그 순간에 행동하며, 길 위에서 하나님을 신뢰하는 담대하고 실제적인 행동가들."},
+    members:["ISTP","ISFP","ESTP","ESFP"]}
+};
+
+/* ---------- FOUR AXES ---------- */
+const AXES_INFO = [
+  {pair:"E / I",title:{en:"Where Your Soul Is Renewed",ko:"당신의 영혼이 새로워지는 곳"},
+   poles:[
+     {l:"E",name:{en:"Outward Zeal",ko:"밖을 향한 열심"},
+       p:{en:"You are energized among people — leading, welcoming, and living your faith out loud before others.",
+          ko:"당신은 사람들 가운데서 힘을 얻습니다 — 이끌고, 환영하며, 다른 이들 앞에서 믿음을 드러내어 살아 냅니다."},
+       eg:{en:"Peter, Paul, David",ko:"베드로, 바울, 다윗"}},
+     {l:"I",name:{en:"Inward Devotion",ko:"안을 향한 헌신"},
+       p:{en:"You are renewed in quiet — listening, reflecting, and tending a deep and rooted walk with God.",
+          ko:"당신은 고요함 속에서 새로워집니다 — 듣고, 묵상하며, 깊고 뿌리 내린 하나님과의 동행을 가꿉니다."},
+       eg:{en:"Samuel, Ruth, John",ko:"사무엘, 룻, 요한"}}]},
+  {pair:"S / N",title:{en:"How You Perceive God's Work",ko:"하나님의 일을 보는 방식"},
+   poles:[
+     {l:"S",name:{en:"The Practical",ko:"실제적인 길"},
+       p:{en:"You trust concrete steps, proven experience, and faithful obedience in the task right in front of you.",
+          ko:"당신은 구체적인 단계와 검증된 경험, 그리고 바로 앞에 놓인 일에 대한 신실한 순종을 신뢰합니다."},
+       eg:{en:"Noah, Joshua, Gideon",ko:"노아, 여호수아, 기드온"}},
+     {l:"N",name:{en:"The Visionary",ko:"비전을 보는 길"},
+       p:{en:"You are drawn to meaning, prophecy, and possibility — faith for the unseen and the not-yet.",
+          ko:"당신은 의미와 예언과 가능성에 끌립니다 — 보이지 않는 것과 아직 이루어지지 않은 것을 향한 믿음."},
+       eg:{en:"Joseph, Moses, Paul",ko:"요셉, 모세, 바울"}}]},
+  {pair:"T / F",title:{en:"How You Reach a Decision",ko:"결정에 이르는 방식"},
+   poles:[
+     {l:"T",name:{en:"By Principle",ko:"원칙으로"},
+       p:{en:"You weigh what is true and just, and hold firmly to it even when the answer is difficult.",
+          ko:"당신은 무엇이 참되고 의로운지를 헤아리며, 답이 어려울 때에도 그것을 굳게 붙듭니다."},
+       eg:{en:"Solomon, Nehemiah, Joshua",ko:"솔로몬, 느헤미야, 여호수아"}},
+     {l:"F",name:{en:"By Compassion",ko:"긍휼로"},
+       p:{en:"You sense what others feel, seek peace, and let love and mercy guide the way you respond.",
+          ko:"당신은 다른 이들이 무엇을 느끼는지 살피고, 평화를 구하며, 사랑과 긍휼이 당신의 응답을 이끌게 합니다."},
+       eg:{en:"Mary of Bethany, John, Martha",ko:"베다니의 마리아, 요한, 마르다"}}]},
+  {pair:"J / P",title:{en:"How You Walk Each Day",ko:"매일을 걸어가는 방식"},
+   poles:[
+     {l:"J",name:{en:"Ordered",ko:"질서 있게"},
+       p:{en:"You love a settled plan and a faithful rhythm — kept habits, finished work, and clear commitment.",
+          ko:"당신은 정해진 계획과 신실한 리듬을 사랑합니다 — 지켜진 습관, 마쳐진 일, 분명한 헌신."},
+       eg:{en:"Nehemiah, Noah, Joshua",ko:"느헤미야, 노아, 여호수아"}},
+     {l:"P",name:{en:"Adaptive",ko:"유연하게"},
+       p:{en:"You stay open and flexible, ready to follow wherever the Spirit leads in the moment.",
+          ko:"당신은 열려 있고 유연하게 있으며, 그 순간 성령이 인도하시는 곳 어디든 따를 준비가 되어 있습니다."},
+       eg:{en:"Peter, Gideon, David",ko:"베드로, 기드온, 다윗"}}]}
+];
+
+/* ---------- COMPATIBILITY PRINCIPLES ---------- */
+const COMPAT_PRINCIPLES = [
+  {icon:'<circle cx="27" cy="27" r="22" fill="none" stroke="#a8842c" stroke-width="3"/><path d="M16 27 l8 8 l14 -16" fill="none" stroke="#7a2e2e" stroke-width="3.4"/>',
+   h:{en:"Kindred Spirits",ko:"동역하는 자들"},
+   p:{en:"Those who share your calling and instincts. They understand you quickly, encourage your gifts, and make natural partners in ministry and friendship.",
+      ko:"당신의 부르심과 본능을 함께 나누는 이들입니다. 그들은 당신을 빨리 이해하고, 당신의 은사를 북돋우며, 사역과 우정에서 자연스러운 동역자가 됩니다."}},
+  {icon:'<path d="M27 6 L48 27 L27 48 L6 27 Z" fill="none" stroke="#a8842c" stroke-width="3"/><path d="M27 14 v26 M14 27 h26" stroke="#7a2e2e" stroke-width="3"/>',
+   h:{en:"Sharpening Counterparts",ko:"다듬는 보완자"},
+   p:{en:"Those who differ from you most. They can rub against your grain — and that is the gift. They supply what you lack and stretch you toward maturity.",
+      ko:"당신과 가장 다른 이들입니다. 그들은 당신의 결을 거스를 수 있습니다 — 그리고 바로 그것이 선물입니다. 그들은 당신에게 부족한 것을 채우고, 당신을 성숙으로 잡아 늘립니다."}},
+  {icon:'<circle cx="19" cy="27" r="13" fill="none" stroke="#a8842c" stroke-width="3"/><circle cx="35" cy="27" r="13" fill="none" stroke="#7a2e2e" stroke-width="3"/>',
+   h:{en:"One Body, Many Members",ko:"한 몸, 많은 지체"},
+   p:{en:"No single type is the ideal. The Stewards need the Voices' tenderness; the Venturers need the Keepers' steadiness. The church is whole only together.",
+      ko:"어느 한 유형도 이상적인 유형이 아닙니다. 청지기들은 부르는 자들의 부드러움이 필요하고, 나아가는 자들은 지키는 자들의 한결같음이 필요합니다. 교회는 오직 함께일 때 온전합니다."}}
+];
+
+/* ============================================================
+   STATE + RENDERING
+   ============================================================ */
+let current = 0;
+const answers = [];
+let lastResultCode = null;
+let lastTally = null;
+let currentLifeCode = "INFJ";
+let currentScreen = "intro";
+
+function fill(str, map){
+  let s = str;
+  for(const k in map) s = s.split("{"+k+"}").join(map[k]);
+  return s;
+}
+
+/* ----- LANGUAGE ----- */
+function setLang(lang){
+  LANG = lang;
+  document.body.classList.toggle("ko", lang==="ko");
+  document.documentElement.lang = lang==="ko" ? "ko" : "en";
+  document.getElementById("langEn").classList.toggle("active", lang==="en");
+  document.getElementById("langKo").classList.toggle("active", lang==="ko");
+  renderStatic();
+  renderNav();
+  renderGallery();
+  renderLife(currentLifeCode);
+  renderCompat();
+  renderPaths();
+  if(currentScreen==="quiz") renderQuestion();
+  if(currentScreen==="result" && lastResultCode) paintResult();
+}
+
+/* ----- STATIC UI TEXT ----- */
+function renderStatic(){
+  document.getElementById("mastMark").innerHTML = L(UI.mastMark);
+  document.getElementById("mastTitle").innerHTML =
+    LANG==="ko" ? '열<span>여섯</span>' : 'The <span>Sixteen</span>';
+  document.getElementById("heroTitle").innerHTML = L(UI.heroTitle);
+  document.getElementById("heroSub").textContent = L(UI.heroSub);
+  document.getElementById("heroVerse").innerHTML = L(UI.heroVerse);
+  document.getElementById("beginBtn").textContent = L(UI.begin);
+  document.getElementById("metaNote").textContent = L(UI.metaNote);
+  document.getElementById("backBtn").textContent = L(UI.back);
+  document.getElementById("rKicker").textContent = L(UI.rKicker);
+  document.getElementById("rsScripture").textContent = L(UI.sScripture);
+  document.getElementById("rsStrengths").textContent = L(UI.sStrengths);
+  document.getElementById("rsGrowth").textContent = L(UI.sGrowth);
+  document.getElementById("rsAxes").textContent = L(UI.sAxes);
+  document.getElementById("rsKin").innerHTML = L(UI.sKin);
+  document.getElementById("againBtn").textContent = L(UI.again);
+  document.getElementById("storyBtn").textContent = L(UI.story);
+  document.getElementById("copyBtn").textContent = L(UI.copy);
+  document.getElementById("rDisclaimer").textContent = L(UI.rDisclaimer);
+  document.getElementById("galKicker").innerHTML = L(UI.galKicker);
+  document.getElementById("galHead").innerHTML = L(UI.galHead);
+  document.getElementById("galSub").textContent = L(UI.galSub);
+  document.getElementById("livKicker").textContent = L(UI.livKicker);
+  document.getElementById("livHead").innerHTML = L(UI.livHead);
+  document.getElementById("livSub").textContent = L(UI.livSub);
+  document.getElementById("comKicker").innerHTML = L(UI.comKicker);
+  document.getElementById("comHead").innerHTML = L(UI.comHead);
+  document.getElementById("comSub").textContent = L(UI.comSub);
+  document.getElementById("comTableTitle").innerHTML = L(UI.comTableTitle);
+  document.getElementById("comDisclaimer").textContent = L(UI.comDisclaimer);
+  document.getElementById("patKicker").textContent = L(UI.patKicker);
+  document.getElementById("patHead").innerHTML = L(UI.patHead);
+  document.getElementById("patSub").textContent = L(UI.patSub);
+  document.getElementById("patRolesTitle").textContent = L(UI.patRolesTitle);
+  document.getElementById("patDisclaimer").textContent = L(UI.patDisclaimer);
+  document.getElementById("footerText").textContent = L(UI.footer);
+  document.getElementById("pairHead").innerHTML =
+    L(UI.pairHead).map(h=>`<th>${h}</th>`).join("");
+}
+
+/* ----- NAV ----- */
+function renderNav(){
+  const tabs=[["test",UI.navTest],["gallery",UI.navGallery],["lives",UI.navLives],
+              ["compat",UI.navCompat],["paths",UI.navPaths]];
+  const activeTab = document.querySelector(".panel.active")?.id.replace("tab-","") || "test";
+  document.getElementById("mainNav").innerHTML = tabs.map(([id,label])=>
+    `<button class="tab ${id===activeTab?'active':''}" data-tab="${id}"
+      onclick="switchTab('${id}')">${L(label)}</button>`).join("");
+}
+function switchTab(tab){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===tab));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("tab-"+tab).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ----- TEST ----- */
+function switchScreen(id){
+  currentScreen = id;
+  document.querySelectorAll("#tab-test .screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function startTest(){
+  switchScreen("quiz");
+  current=0; answers.length=0;
+  renderQuestion();
+}
+function renderQuestion(){
+  const Q=QUESTIONS[current], total=QUESTIONS.length;
+  document.getElementById("progLabel").textContent =
+    fill(L(UI.progLabel),{n:current+1,t:total});
+  const pct=Math.round((current/total)*100);
+  document.getElementById("progPct").textContent=pct+"%";
+  document.getElementById("progFill").style.width=pct+"%";
+  document.getElementById("qNum").textContent =
+    fill(L(UI.qNum),{ord:ORDINALS[LANG][current]});
+  document.getElementById("qText").textContent=L(Q.q);
+  /* the two pole statements */
+  document.getElementById("poleTagL").textContent=L(UI.poleTagL);
+  document.getElementById("poleTagR").textContent=L(UI.poleTagR);
+  document.getElementById("poleTextL").textContent=L(Q.a[0].t);
+  document.getElementById("poleTextR").textContent=L(Q.a[1].t);
+  document.getElementById("capL").textContent=L(UI.capStrong);
+  document.getElementById("capR").textContent=L(UI.capStrong);
+  document.getElementById("scaleHint").textContent=L(UI.scaleHint);
+  /* the 5 scale dots */
+  const scale=document.getElementById("qScale"); scale.innerHTML="";
+  const chosen = answers[current]; // 0..4 or undefined
+  for(let i=0;i<5;i++){
+    const dot=document.createElement("button");
+    const lean = i<2 ? "lean-l" : (i>2 ? "lean-r" : "neutral");
+    dot.className=`scale-dot d${i} ${lean}`+(chosen===i?" sel":"");
+    dot.setAttribute("aria-label","scale "+(i+1));
+    dot.onclick=()=>pickScale(i);
+    scale.appendChild(dot);
+    if(i<4){
+      const arr=document.createElement("span");
+      arr.className="scale-arrow";
+      arr.textContent = i<2 ? "‹" : "›";
+      scale.appendChild(arr);
+    }
+  }
+  document.getElementById("backBtn").style.visibility=current===0?"hidden":"visible";
+  updateNextBtn();
+}
+function pickScale(i){
+  answers[current]=i;
+  /* repaint dot selection without full re-render */
+  document.querySelectorAll("#qScale .scale-dot").forEach((d,idx)=>
+    d.classList.toggle("sel",idx===i));
+  updateNextBtn();
+  /* gentle auto-advance after a short beat, so the choice registers visually */
+  clearTimeout(window._advTimer);
+  window._advTimer=setTimeout(()=>{
+    if(answers[current]!==undefined) goNext();
+  },340);
+}
+function updateNextBtn(){
+  const btn=document.getElementById("nextBtn");
+  const answered=answers[current]!==undefined;
+  const last=current===QUESTIONS.length-1;
+  btn.style.visibility=answered?"visible":"hidden";
+  btn.textContent = last ? L(UI.seeResult) : L(UI.next);
+}
+function goNext(){
+  if(answers[current]===undefined) return;
+  if(current<QUESTIONS.length-1){ current++; renderQuestion(); }
+  else{
+    document.getElementById("progFill").style.width="100%";
+    document.getElementById("progPct").textContent="100%";
+    showResult();
+  }
+}
+function goBack(){ if(current>0){ current--; renderQuestion(); } }
+/* scale position 0..4 → weighted points.
+   0 = strongly left dim, 4 = strongly right dim, 2 = neutral. */
+function computeType(){
+  const t={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+  answers.forEach((pos,qi)=>{
+    if(pos===undefined) return;
+    const Q=QUESTIONS[qi];
+    const leftDim=Q.a[0].d, rightDim=Q.a[1].d;
+    const weights=[2,1,0,1,2];           // distance from centre
+    if(pos<2)      t[leftDim]+=weights[pos];
+    else if(pos>2) t[rightDim]+=weights[pos];
+    // pos===2 (neutral) adds nothing
+  });
+  const code=(t.E>=t.I?"E":"I")+(t.S>=t.N?"S":"N")+(t.T>=t.F?"T":"F")+(t.J>=t.P?"J":"P");
+  return {code,tally:t};
+}
+function showResult(){
+  const {code,tally}=computeType();
+  lastResultCode=code; lastTally=tally;
+  switchScreen("result");
+  paintResult();
+}
+function paintResult(){
+  const code=lastResultCode, tally=lastTally, T=TYPES[code];
+  document.getElementById("rPortrait").innerHTML=portrait(T.mascot);
+  document.getElementById("rCode").textContent=code.split("").join(" · ");
+  document.getElementById("rName").textContent=L(T.name);
+  document.getElementById("rEpithet").textContent=L(T.epithet);
+  document.getElementById("rBlurb").textContent=L(T.blurb);
+  document.getElementById("rScripture").innerHTML=
+    `${L(T.scripture.t)}<cite>${L(T.scripture.c)}</cite>`;
+  document.getElementById("rStrengths").innerHTML=
+    L(T.strengths).map(s=>`<li>${s}</li>`).join("");
+  document.getElementById("rGrowth").innerHTML=
+    L(T.growth).map(s=>`<li>${s}</li>`).join("");
+  const axisDefs=[
+    {lk:"E",rk:"I",li:0},{lk:"S",rk:"N",li:1},
+    {lk:"T",rk:"F",li:2},{lk:"J",rk:"P",li:3}];
+  document.getElementById("rAxes").innerHTML=axisDefs.map(ax=>{
+    const info=AXES_INFO[ax.li];
+    const left=tally[ax.lk],right=tally[ax.rk];
+    const leftWins=left>=right;
+    const pct=Math.round((left/(left+right||1))*100);
+    return `<div class="axis">
+      <div class="axis-row">
+        <span class="${leftWins?'on':''}">${L(info.poles[0].name)}</span>
+        <span class="${!leftWins?'on':''}">${L(info.poles[1].name)}</span>
+      </div>
+      <div class="axis-track"><div class="axis-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+  document.getElementById("rKin").innerHTML=
+    fill(L(UI.kinSentence),{kin:L(T.kin),counter:L(T.counter)});
+}
+function restart(){ switchScreen("intro"); }
+function readMore(){
+  if(lastResultCode){ switchTab("lives"); renderLife(lastResultCode); }
+}
+function shareResult(ev){
+  if(!lastResultCode) return;
+  const T=TYPES[lastResultCode];
+  const text=fill(L(UI.shareText),
+    {name:L(T.name),epithet:L(T.epithet),code:lastResultCode});
+  const btn=ev.target, old=btn.textContent;
+  navigator.clipboard?.writeText(text).then(()=>{
+    btn.textContent=L(UI.copied); setTimeout(()=>btn.textContent=old,2000);
+  }).catch(()=>alert(text));
+}
+
+/* ----- GALLERY ----- */
+function renderGallery(){
+  document.getElementById("galleryRoles").innerHTML=
+    Object.keys(ROLES).map(rk=>{
+      const R=ROLES[rk];
+      const tiles=R.members.map(code=>{
+        const T=TYPES[code];
+        return `<div class="tile" onclick="openLife('${code}')">
+          <div class="portrait">${portrait(T.mascot)}</div>
+          <div class="t-code">${code}</div>
+          <div class="t-name">${L(T.name)}</div>
+          <div class="t-epithet">${L(T.epithet)}</div>
+        </div>`;
+      }).join("");
+      return `<div class="role-block">
+        <div class="role-head">${L(R.name)} · ${L(R.axis)}</div>
+        <div class="role-desc">${L(R.desc)}</div>
+        <div class="grid">${tiles}</div>
+      </div>`;
+    }).join("");
+}
+function openLife(code){ switchTab("lives"); renderLife(code); }
+
+/* ----- LIVES OF FAITH ----- */
+function renderLife(code){
+  currentLifeCode=code;
+  const T=TYPES[code];
+  document.getElementById("lifeNav").innerHTML=
+    Object.keys(TYPES).map(c=>{
+      const t=TYPES[c];
+      return `<button class="life-chip ${c===code?'active':''}"
+        onclick="renderLife('${c}')">${L(t.name)}</button>`;
+    }).join("");
+  document.getElementById("lifeDetail").innerHTML=`
+    <div class="life-top">
+      <div class="life-portrait">${portrait(T.mascot)}</div>
+      <div class="life-heading">
+        <div class="life-code">${code.split("").join(" · ")}</div>
+        <div class="life-name">${L(T.name)}</div>
+        <div class="life-epithet">${L(T.epithet)}</div>
+        <div class="life-ref">${L(T.scripture.t)} <em>(${L(T.scripture.c)})</em></div>
+      </div>
+    </div>
+    <div class="life-body">
+      <div class="sec-title">${L(UI.whoTitle)}</div>
+      <p class="lead">${L(T.background)}</p>
+      <div class="sec-title">${L(UI.faithTitle)}</div>
+      <p>${L(T.faith)}</p>
+      <div class="sec-title">${L(UI.legacyTitle)}</div>
+      <p>${L(T.legacy)}</p>
+    </div>`;
+  const detail=document.getElementById("lifeDetail");
+  detail.style.animation="none"; void detail.offsetWidth;
+  detail.style.animation="fade .5s ease both";
+}
+
+/* ----- COMPATIBILITY ----- */
+function renderCompat(){
+  document.getElementById("compatPrinciples").innerHTML=
+    COMPAT_PRINCIPLES.map(c=>`<div class="compat-card">
+      <svg class="compat-icon" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">${c.icon}</svg>
+      <div class="compat-text"><h4>${L(c.h)}</h4><p>${L(c.p)}</p></div>
+    </div>`).join("");
+  document.getElementById("pairBody").innerHTML=
+    Object.keys(TYPES).map(code=>{
+      const T=TYPES[code];
+      return `<tr>
+        <td>${L(T.name)}</td><td>${code}</td>
+        <td class="kin-c">${L(T.kin)}</td><td>${L(T.counter)}</td>
+      </tr>`;
+    }).join("");
+}
+
+/* ----- FOUR PATHS ----- */
+function renderPaths(){
+  document.getElementById("pathsAxes").innerHTML=AXES_INFO.map(ax=>`
+    <div class="axis-explain">
+      <div class="pair-label">${ax.pair}</div>
+      <h3>${L(ax.title)}</h3>
+      <div class="axis-poles">
+        ${ax.poles.map(p=>`<div class="pole">
+          <div class="pole-letter">${p.l}</div>
+          <div class="pole-name">${L(p.name)}</div>
+          <p>${L(p.p)}</p>
+          <div class="pole-eg">${L(UI.egPrefix)}${L(p.eg)}</div>
+        </div>`).join("")}
+      </div>
+    </div>`).join("");
+  document.getElementById("pathsRoles").innerHTML=Object.keys(ROLES).map(rk=>{
+    const R=ROLES[rk];
+    const names=R.members.map(c=>L(TYPES[c].name)).join(" · ");
+    return `<div class="axis-explain">
+      <div class="pair-label">${L(R.axis)}</div>
+      <h3>${L(R.name)}</h3>
+      <p style="color:var(--ink-soft);">${L(R.desc)}</p>
+      <p style="margin-top:8px;font-style:italic;color:var(--gold);">${names}</p>
+    </div>`;
+  }).join("");
+}
+
+/* ----- INIT ----- */
+renderStatic();
+renderNav();
+renderGallery();
+renderLife("INFJ");
+renderCompat();
+renderPaths();
+</script>
+</body>
+</html>
